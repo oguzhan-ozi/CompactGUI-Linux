@@ -11,9 +11,10 @@ BuildArch: noarch
 AutoReqProv: no
 Requires:  python3 >= 3.10
 Requires:  python3-gobject
-# Fedora and RHEL names, or the openSUSE ones
-Requires:  (gtk4 >= 4.12 or typelib-1_0-Gtk-4_0 >= 4.12)
-Requires:  (libadwaita >= 1.5 or typelib-1_0-Adw-1 >= 1.5)
+# openSUSE splits the introspection data from the libraries
+%define suse (openSUSE-release or Leap-release or libzypp)
+Requires:  (typelib-1_0-Gtk-4_0 >= 4.12 if %{suse} else gtk4 >= 4.12)
+Requires:  (typelib-1_0-Adw-1 >= 1.5 if %{suse} else libadwaita >= 1.5)
 Requires:  (libzstd or libzstd1)
 
 %description

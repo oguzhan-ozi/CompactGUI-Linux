@@ -45,6 +45,7 @@ cp -r /usr/share/icons/Adwaita/{symbolic,index.theme} "$APPDIR/share/icons/Adwai
 cp /usr/share/icons/hicolor/index.theme "$APPDIR/share/icons/hicolor/"
 cp -r "$APPDIR/usr/share/icons/hicolor/scalable" "$APPDIR/share/icons/hicolor/"
 cp -r /usr/share/X11/xkb "$APPDIR/share/xkb"
+install -Dm644 /usr/share/mime/mime.cache "$APPDIR/share/mime/mime.cache"  # icons are recognised through it
 cp /etc/ssl/certs/ca-certificates.crt "$APPDIR/share/"
 for l in tr fr es pt pt_BR de zh_CN ja hi; do
   for d in gtk40 libadwaita; do

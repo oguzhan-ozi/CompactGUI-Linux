@@ -77,14 +77,14 @@ jobs:
         include:
           - {image: 'ubuntu:24.04', kind: deb, setup: 'apt-get update -q && apt-get install -qy xvfb xauth dbus /dist/*.deb'}
           - {image: 'debian:13', kind: deb, setup: 'apt-get update -q && apt-get install -qy xvfb xauth dbus /dist/*.deb'}
-          - {image: 'fedora:latest', kind: rpm, setup: 'dnf install -y xorg-x11-server-Xvfb xauth dbus-daemon /dist/*.rpm'}
-          - {image: 'opensuse/tumbleweed', kind: rpm, setup: 'zypper -n --no-gpg-checks install --allow-unsigned-rpm xvfb-run xauth dbus-1-daemon /dist/*.rpm'}
+          - {image: 'fedora:latest', kind: rpm, setup: 'dnf install -y xorg-x11-server-Xvfb xauth dbus-daemon libglvnd-gles mesa-dri-drivers dejavu-sans-fonts /dist/*.rpm'}
+          - {image: 'opensuse/tumbleweed', kind: rpm, setup: 'zypper -n --no-gpg-checks install --allow-unsigned-rpm xvfb-run xauth dbus-1-daemon dejavu-fonts Mesa-libGLESv2-devel /dist/*.rpm'}
           # AppImage on old, new and unusual systems
-          - {image: 'ubuntu:22.04', kind: AppImage, setup: 'apt-get update -q && apt-get install -qy xvfb xauth dbus'}
-          - {image: 'debian:12', kind: AppImage, setup: 'apt-get update -q && apt-get install -qy xvfb xauth dbus'}
-          - {image: 'rockylinux:9', kind: AppImage, setup: 'dnf install -y xorg-x11-server-Xvfb xauth dbus-daemon'}
-          - {image: 'fedora:latest', kind: AppImage, setup: 'dnf install -y xorg-x11-server-Xvfb xauth dbus-daemon'}
-          - {image: 'archlinux:latest', kind: AppImage, setup: 'pacman -Syu --noconfirm xorg-server-xvfb xorg-xauth dbus'}
+          - {image: 'ubuntu:22.04', kind: AppImage, setup: 'apt-get update -q && apt-get install -qy xvfb xauth dbus fonts-dejavu-core'}
+          - {image: 'debian:12', kind: AppImage, setup: 'apt-get update -q && apt-get install -qy xvfb xauth dbus fonts-dejavu-core'}
+          - {image: 'rockylinux:9', kind: AppImage, setup: 'dnf install -y xorg-x11-server-Xvfb xauth dbus-daemon dejavu-sans-fonts'}
+          - {image: 'fedora:latest', kind: AppImage, setup: 'dnf install -y xorg-x11-server-Xvfb xauth dbus-daemon dejavu-sans-fonts'}
+          - {image: 'archlinux:latest', kind: AppImage, setup: 'pacman -Syu --noconfirm xorg-server-xvfb xorg-xauth dbus ttf-dejavu'}
           - {image: 'alpine:latest', kind: AppImage, setup: 'apk add xvfb xvfb-run xauth dbus font-dejavu'}
     name: ${{ matrix.kind }} on ${{ matrix.image }}
     steps:
@@ -117,7 +117,7 @@ jobs:
           timeout 90 dbus-run-session -- xvfb-run -a $APP --self-test /games/game > /tmp/gui 2>&1 || true
           cat /tmp/gui
           grep -q "self-test ok" /tmp/gui
-          if grep -q Traceback /tmp/gui; then exit 1; fi
+          if grep -qE "Traceback|Failed to load icon" /tmp/gui; then exit 1; fi
           EOF
           docker run --rm -v "$PWD/dist:/dist" -v /tmp/btrfs:/games -e SETUP -e APP -e APPIMAGE_EXTRACT_AND_RUN=1 \
             ${{ matrix.image }} sh /dist/run.sh
