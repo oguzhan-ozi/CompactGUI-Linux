@@ -12,7 +12,12 @@ import time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 base = tempfile.mkdtemp(prefix=".cgui-ui-", dir=os.environ.get("CGUI_TEST_DIR", ROOT))
-os.environ.update(XDG_DATA_HOME=base + "/data", XDG_CONFIG_HOME=base + "/config", HOME=base + "/home", GTK_A11Y="none",
+# In the AppImage, XDG_CONFIG_HOME is already a stand-in and CGUI_CONFIG_HOME the real one.
+os.environ["CGUI_CONFIG_HOME" if "CGUI_CONFIG_HOME" in os.environ else "XDG_CONFIG_HOME"] = base + "/config"
+if theme := os.environ.get("CGUI_USER_THEME"):  # a ~/.config/gtk-4.0 folder with the user's own CSS
+    os.makedirs(base + "/config")
+    os.symlink(theme, base + "/config/gtk-4.0")
+os.environ.update(XDG_DATA_HOME=base + "/data", HOME=base + "/home", GTK_A11Y="none",
                   GSETTINGS_BACKEND="memory", GSK_RENDERER="cairo")
 SHOTS = os.environ.get("CGUI_SHOTS")
 
@@ -21,7 +26,7 @@ from compactgui import i18n, store  # noqa: E402
 i18n.setup(os.environ.get("CGUI_LANG", "en"))
 store.DEFAULTS["check_updates"] = False
 from compactgui import app as appmod, engine, model  # noqa: E402
-from gi.repository import Adw, Gdk, GLib, Graphene, Gtk  # noqa: E402
+from gi.repository import Adw, GLib, Graphene, Gtk  # noqa: E402
 
 NAMES = {101: "SuperTuxKart", 102: "0 A.D.", 103: "Xonotic", 104: "Battle for Wesnoth"}
 
@@ -67,12 +72,20 @@ def shot(window, name):
         return
     w, h = window.get_width(), window.get_height()
     snapshot = Gtk.Snapshot()
-    background = Gdk.RGBA()
-    background.parse("#fafafb")
+    _found, background = window.get_style_context().lookup_color("window_bg_color")
     snapshot.append_color(background, Graphene.Rect().init(0, 0, w, h))
     Adw.ApplicationWindow.do_snapshot(window, snapshot)
     texture = window.get_renderer().render_texture(snapshot.to_node(), Graphene.Rect().init(0, 0, w, h))
     texture.save_to_png(f"{SHOTS}/{name}.png")
+
+
+def readable(window):
+    """Text must stand out from the window behind it, whatever theme the user has."""
+    def light(c):
+        return 0.3 * c.red + 0.59 * c.green + 0.11 * c.blue
+    style = window.get_style_context()
+    text, back = style.get_color(), style.lookup_color("window_bg_color")[1]
+    assert abs(light(text) - light(back)) > 0.5, (text.to_string(), back.to_string())
 
 
 def find(widget, kind, text):
@@ -97,6 +110,7 @@ def main():
     win, c = app.window, app.controller
     settle()
     shot(win, "empty")
+    readable(win)
 
     win.folders.open("/usr")
     folder = c.folders[0]

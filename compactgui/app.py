@@ -6,7 +6,14 @@ import gi
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk  # noqa: E402
+from gi.repository import GLib  # noqa: E402
+
+if config := os.environ.pop("CGUI_CONFIG_HOME", None):
+    # AppImage: AppRun points GTK at a stand-in, because CSS in ~/.config/gtk-4.0 is made for the
+    # system's GTK and can turn the bundled one unreadable. GLib remembers it; all else gets the real one.
+    GLib.get_user_config_dir()
+    os.environ["XDG_CONFIG_HOME"] = config
+from gi.repository import Adw, Gdk, Gio, Gtk  # noqa: E402
 
 from . import APP_ID, APP_NAME, REPO, VERSION, i18n, integration, model, store  # noqa: E402
 from .database_page import DatabasePage  # noqa: E402
@@ -238,8 +245,9 @@ class App(Adw.Application):
             Gtk.IconTheme.get_for_display(Gdk.Display.get_default()).add_search_path(icons)
         css = Gtk.CssProvider()
         css.load_from_path(os.path.join(os.path.dirname(__file__), "style.css"))
+        # Above the user's own theme, which would otherwise strip the padding of our cards.
         Gtk.StyleContext.add_provider_for_display(Gdk.Display.get_default(), css,
-                                                  Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+                                                  Gtk.STYLE_PROVIDER_PRIORITY_USER + 1)
         self.store = store.Store()
         self.controller = model.Controller(self.store)
         self.controller.connect("busy-changed", lambda *_a: self._busy_changed())

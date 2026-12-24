@@ -115,10 +115,14 @@ jobs:
           $APP --version
           $APP compress /games/game
           $APP uncompress /games/game
+          case $APP in *AppImage)  # the bundled GTK must ignore themes made for another version
+            mkdir -p ~/.config/gtk-4.0
+            echo "this is no css {" > ~/.config/gtk-4.0/gtk.css
+          esac
           timeout 90 dbus-run-session -- xvfb-run -a $APP --self-test /games/game > /tmp/gui 2>&1 || true
           cat /tmp/gui
           grep -q "self-test ok" /tmp/gui
-          if grep -qE "Traceback|Failed to load icon" /tmp/gui; then exit 1; fi
+          if grep -qE "Traceback|Failed to load icon|Theme parser error" /tmp/gui; then exit 1; fi
           EOF
           docker run --rm -v "$PWD/dist:/dist" -v /tmp/btrfs:/games -e SETUP -e APP -e APPIMAGE_EXTRACT_AND_RUN=1 \
             ${{ matrix.image }} sh /dist/run.sh

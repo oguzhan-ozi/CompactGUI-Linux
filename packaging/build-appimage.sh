@@ -62,8 +62,18 @@ ln -s "$ID.svg" "$APPDIR/.DirIcon"
 cat > "$APPDIR/AppRun" <<'EOF'
 #!/bin/sh
 HERE=$(dirname "$(readlink -f "$0")")
-CACHE=$(mktemp) || exit 1
+TMP=$(mktemp -d) || exit 1
+trap 'rm -rf "$TMP"' EXIT
+trap 'exit 143' INT TERM HUP
+CACHE=$TMP/loaders.cache
 sed "s|@LIB@|$HERE/lib|" "$HERE/loaders.cache" > "$CACHE"
+# Stand-in for ~/.config without gtk-4.0: themes there are written for the system's GTK, not this one.
+export CGUI_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export XDG_CONFIG_HOME="$TMP/config"
+mkdir "$XDG_CONFIG_HOME"
+for f in "$CGUI_CONFIG_HOME"/*mimeapps.list "$CGUI_CONFIG_HOME/user-dirs.dirs"; do
+  [ ! -e "$f" ] || ln -s "$f" "$XDG_CONFIG_HOME/"
+done
 # The bundled GTK draws with the CPU, so no graphics driver has to match the bundled libraries.
 export GSK_RENDERER=cairo GDK_DISABLE=gl,vulkan GDK_DEBUG=gl-disable,vulkan-disable
 export PYTHONHOME="$HERE/usr" PYTHONUTF8=1 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
@@ -78,9 +88,6 @@ if [ -z "$SSL_CERT_FILE" ]; then
 fi
 unset PYTHONPATH LD_PRELOAD LD_LIBRARY_PATH
 "$HERE/lib/ld-linux-x86-64.so.2" --inhibit-cache --library-path "$HERE/lib" "$HERE/python3" "$HERE/usr/bin/compactgui-linux" "$@"
-status=$?
-rm -f "$CACHE"
-exit $status
 EOF
 chmod +x "$APPDIR/AppRun"
 ARCH=$ARCH appimagetool --no-appstream "$APPDIR" "dist/CompactGUI-Linux-$VERSION-$ARCH.AppImage"
