@@ -50,6 +50,22 @@ jobs:
           name: packages
           path: dist/*
 
+  # The engine behaves differently before Linux 6.15 (no levels, no uncompress flag).
+  older-kernel:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y btrfs-progs libzstd1
+          truncate -s 3G /tmp/btrfs.img
+          mkfs.btrfs -q /tmp/btrfs.img
+          sudo mkdir /mnt/btrfs
+          sudo mount -o loop /tmp/btrfs.img /mnt/btrfs
+          sudo chown "$USER" /mnt/btrfs
+          CGUI_TEST_DIR=/mnt/btrfs /usr/bin/python3 -m unittest discover -v -s tests
+
   # Installs each package with the distribution's own tools, then compresses a folder and opens the window.
   packages:
     needs: build
@@ -107,7 +123,7 @@ jobs:
             ${{ matrix.image }} sh /dist/run.sh
 
   release:
-    needs: [build, packages]
+    needs: [build, older-kernel, packages]
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     permissions:

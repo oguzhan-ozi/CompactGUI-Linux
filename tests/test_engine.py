@@ -66,6 +66,10 @@ class Pure(unittest.TestCase):
 
 @unittest.skipUnless(ON_BTRFS, "needs btrfs")
 class OnDisk(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        print(f"\nLinux {os.uname().release}: {btrfs.probe(BASE)}", flush=True)
+
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix=".cgui-test-", dir=BASE)
         self.addCleanup(shutil.rmtree, self.dir)
@@ -126,7 +130,7 @@ class OnDisk(unittest.TestCase):
         self.assertEqual(self.digest(), before)
 
     def test_estimate_matches_disk(self):
-        with open(max(glob.glob("/usr/lib/**/*.so*", recursive=True), key=os.path.getsize), "rb") as f:
+        with open(max(glob.glob("/usr/lib/*.so*") + glob.glob("/usr/lib/*/*.so*"), key=os.path.getsize), "rb") as f:
             self.put("a.pak", f.read(60 << 20) + text(40 << 20) + os.urandom(20 << 20))
         self.run_job(None)
         time.sleep(1)
