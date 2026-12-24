@@ -41,19 +41,21 @@ class Folder(GObject.Object):
             self.state = state
         self.emit("changed")
 
-    def skip_patterns(self):
+    def skip_patterns(self, mode=None):
         patterns = set(self.extra)
+        if mode == "mai":  # looks at the content itself, only the user's own patterns count
+            return sorted(patterns)
         if self.options["skip_known"]:
             patterns.update(self.store["global_skip"])
         if self.options["skip_smart"] and self.analysis:
             patterns.update(self.analysis.poor_extensions())
         return sorted(patterns - set(self.keep))
 
-    def skip(self):
-        return SkipMatcher(self.path, self.skip_patterns())
+    def skip(self, mode=None):
+        return SkipMatcher(self.path, self.skip_patterns(mode))
 
     def estimate(self, mode):
-        return self.analysis.disk(mode, self.skip(), self.options["skip_shared"], self.options["dedupe"])
+        return self.analysis.disk(mode, self.skip(mode), self.options["skip_shared"], self.options["dedupe"])
 
     def remember(self):
         """Persist options once the folder has a record (that is, after its first job)."""
@@ -175,12 +177,12 @@ class Controller(GObject.Object):
         folder.before = folder.analysis.disk()
         # Everything that reads shared state happens here, on the main thread.
         folder.job = engine.Job(
-            folder.analysis, folder.target, folder.skip(), folder.options["skip_shared"],
+            folder.analysis, folder.target, folder.skip(folder.target), folder.options["skip_shared"],
             self.store.history(folder.path), 1 if folder.quiet else self.store["threads"], folder.options["keep_new"],
             folder.options["dedupe"])
         record = {"name": folder.name, "appid": folder.appid, "options": dict(folder.options),
                   "extra": folder.extra, "keep": folder.keep, "mode": folder.target,
-                  "skip": folder.skip_patterns(), "skip_shared": folder.options["skip_shared"]}
+                  "skip": folder.skip_patterns(folder.target), "skip_shared": folder.options["skip_shared"]}
         folder.update(WORKING)
         self.emit("busy-changed")
         self._work.submit(self._run, folder, record)

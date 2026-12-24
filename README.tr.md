@@ -17,7 +17,7 @@ Oyunları, programları ve klasörleri Btrfs'in saydam sıkıştırmasıyla kü�
 ## Özellikler
 
 - **Yönetici izni gerekmez:** Size ait dosyalarda çekirdeğin kendi Btrfs arayüzünü kullanır. İçerik ve değiştirilme tarihi aynı kalır.
-- **Sıkıştırmadan önce sonucu görün:** Klasörden örnekler alır, dört modun her biri için beklenen boyutu ve en uygun modu gösterir.
+- **Sıkıştırmadan önce sonucu görün:** Klasörden örnekler alır, her mod için beklenen boyutu ve en uygun modu gösterir.
 - **Steam Kütüphanesi:** Yerel, Flatpak ve Snap Steam oyunlarını bulur, her birinin ne kadar kazandıracağını gösterir ve tek tıkla sıkıştırır.
 - **İzlenen klasörler:** Oyun güncellemelerini siz uzaktayken veya belirlediğiniz saatte yeniden sıkıştırır. Yeni dosyalar yazılırken de sıkıştırılabilir.
 - **Anlık görüntüleri tanır:** Anlık görüntü veya reflink kopyalarıyla paylaşılan dosyaları sıkıştırmak *daha fazla* yer kaplar; bu dosyalar bulunur ve atlanır.
@@ -37,8 +37,24 @@ Oyunları, programları ve klasörleri Btrfs'in saydam sıkıştırmasıyla kü�
 | ZSTD 3 | Hızlı sonuç | İyi kazanç, desteklenen her çekirdekte çalışır |
 | ZSTD 9 | Çoğu klasör (varsayılan) | Linux 6.15 veya üstü gerekir |
 | ZSTD 15 | Uzun süre duracak büyük oyunlar | Sıkıştırması en uzun süren mod, Linux 6.15 veya üstü gerekir |
+| **Mai** | En küçük sonuç | Made with ai. Linux 6.15 veya üstü gerekir |
 
 Tüm ZSTD modları yaklaşık aynı hızda okunur. Yüksek mod yalnızca sıkıştırma sırasında daha uzun sürer.
+
+### Mai
+
+Mai bu uygulamanın kendi yöntemidir, yapay zekâ ile yazıldı. Çekirdek yalnızca bildiği biçimleri okuyabildiği için Mai veriyi normal Btrfs ZSTD olarak saklar. Yeni olan, nasıl karar verdiğidir:
+
+- Dosya adına güvenmek yerine dosyanın her 128 KiB'lık parçasını dener, bu yüzden atlama listesine gerek duymaz.
+- Küçülmeyecek dosyaları hiç yazmaz.
+- *Farklı* dosyalarda tekrar eden parçaları bulup bir kez saklar. Çekirdek önce bayt bayt karşılaştırır.
+
+| Gerçek klasörün kopyası | ZSTD 15 | Mai |
+| :--- | ---: | ---: |
+| Epic Games, 1762 MB | 635 MB, 46 sn | 623 MB, 34 sn |
+| Program verisi, 675 MB | 277 MB, 17 sn | 269 MB, 14 sn |
+
+İkisinde de aynı dosyalar bir kez saklandı. Tekrarı olmayan klasörlerde sonuç ZSTD 15 ile yaklaşık aynıdır. Uygulamadaki tahmin tekrarları içermez, bu yüzden sonuç çoğu zaman biraz daha küçük çıkar.
 
 ## Kurulum
 
@@ -47,26 +63,26 @@ Paketleri [Releases](https://github.com/oguzhan-ozi/CompactGUI-Linux/releases/la
 **Debian 13+ / Ubuntu 24.04+ / Mint 22+**
 
 ```bash
-sudo apt install ./compactgui-linux_1.1.0_all.deb
+sudo apt install ./compactgui-linux_1.2.0_all.deb
 ```
 
 **Fedora**
 
 ```bash
-sudo dnf install ./compactgui-linux-1.1.0-1.noarch.rpm
+sudo dnf install ./compactgui-linux-1.2.0-1.noarch.rpm
 ```
 
 **openSUSE**
 
 ```bash
-sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.1.0-1.noarch.rpm
+sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.2.0-1.noarch.rpm
 ```
 
 **AppImage** (x86_64)
 
 ```bash
-chmod +x CompactGUI-Linux-1.1.0-x86_64.AppImage
-./CompactGUI-Linux-1.1.0-x86_64.AppImage
+chmod +x CompactGUI-Linux-1.2.0-x86_64.AppImage
+./CompactGUI-Linux-1.2.0-x86_64.AppImage
 ```
 
 **Kaynaktan çalıştırma**

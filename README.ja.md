@@ -22,6 +22,7 @@ Btrfs の透過圧縮でゲーム、プログラム、フォルダーを小さ�
 - **フォルダーの監視:** 離席中またはスケジュールで更新分を再圧縮
 - **スナップショットと共有しているファイル**は、圧縮するとかえって容量が増えるため検出してスキップ
 - **同一のファイルは 1 つだけ保存:** カーネルがバイト単位で比較してから共有します
+- **Mai** (「Made with ai」): 128 KiB のブロックごとに試し、ファイル間で重複するブロックを共有する独自の方式。Linux 6.15 以降が必要です
 - **9 つの表示言語**と `.deb`、`.rpm`、`AppImage` パッケージ
 
 ## インストール
@@ -31,26 +32,26 @@ Btrfs の透過圧縮でゲーム、プログラム、フォルダーを小さ�
 **Debian 13+ / Ubuntu 24.04+ / Mint 22+**
 
 ```bash
-sudo apt install ./compactgui-linux_1.1.0_all.deb
+sudo apt install ./compactgui-linux_1.2.0_all.deb
 ```
 
 **Fedora**
 
 ```bash
-sudo dnf install ./compactgui-linux-1.1.0-1.noarch.rpm
+sudo dnf install ./compactgui-linux-1.2.0-1.noarch.rpm
 ```
 
 **openSUSE**
 
 ```bash
-sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.1.0-1.noarch.rpm
+sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.2.0-1.noarch.rpm
 ```
 
 **AppImage** (x86_64)
 
 ```bash
-chmod +x CompactGUI-Linux-1.1.0-x86_64.AppImage
-./CompactGUI-Linux-1.1.0-x86_64.AppImage
+chmod +x CompactGUI-Linux-1.2.0-x86_64.AppImage
+./CompactGUI-Linux-1.2.0-x86_64.AppImage
 ```
 
 **ソースから実行**

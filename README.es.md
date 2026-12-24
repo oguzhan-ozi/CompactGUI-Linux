@@ -22,6 +22,7 @@ Aplicación nativa GTK4 / libadwaita que reduce juegos, programas y carpetas con
 - **Carpetas vigiladas:** las actualizaciones se comprimen de nuevo cuando no estás o según un horario
 - **Archivos compartidos con instantáneas** detectados y omitidos, porque comprimirlos ocuparía más espacio
 - **Archivos idénticos guardados una sola vez**, tras compararlos byte a byte en el kernel
+- **Mai** («Made with ai»): método propio que prueba cada bloque de 128 KiB y comparte los bloques repetidos entre archivos; Linux 6.15 o posterior
 - **9 idiomas de interfaz** y paquetes `.deb`, `.rpm` y `AppImage`
 
 ## Instalación
@@ -31,26 +32,26 @@ Descarga los paquetes desde la página [Releases](https://github.com/oguzhan-ozi
 **Debian 13+ / Ubuntu 24.04+ / Mint 22+**
 
 ```bash
-sudo apt install ./compactgui-linux_1.1.0_all.deb
+sudo apt install ./compactgui-linux_1.2.0_all.deb
 ```
 
 **Fedora**
 
 ```bash
-sudo dnf install ./compactgui-linux-1.1.0-1.noarch.rpm
+sudo dnf install ./compactgui-linux-1.2.0-1.noarch.rpm
 ```
 
 **openSUSE**
 
 ```bash
-sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.1.0-1.noarch.rpm
+sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.2.0-1.noarch.rpm
 ```
 
 **AppImage** (x86_64)
 
 ```bash
-chmod +x CompactGUI-Linux-1.1.0-x86_64.AppImage
-./CompactGUI-Linux-1.1.0-x86_64.AppImage
+chmod +x CompactGUI-Linux-1.2.0-x86_64.AppImage
+./CompactGUI-Linux-1.2.0-x86_64.AppImage
 ```
 
 **Desde el código fuente**

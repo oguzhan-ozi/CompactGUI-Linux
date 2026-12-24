@@ -137,6 +137,12 @@ def main():
     win.folders.show(folder)
     shot(win, "folder")
     before = folder.analysis.disk()
+    folder.options["mode"] = "mai"
+    folder.update()
+    shot(win, "mai")
+    assert not any(row.get_sensitive() for row in win.folders.detail.get_child().list_rows)
+    folder.options["mode"] = "zstd:9"
+    folder.update()
     find(win.folders.detail, Gtk.Button, _("Compress")).emit("clicked")
     assert folder.state in (model.WORKING, model.WAITING)
     folder.job.pause()

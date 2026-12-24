@@ -253,7 +253,7 @@ class FolderDetail(Gtk.Box):
                 _("They are left out of the numbers shown here.")))
 
         self.cards = {}
-        # Two pairs, so the cards stand four in a row or two by two, never three and one.
+        # Two pairs, so the cards stand four in a row or two by two, never three and one. Mai gets its own row.
         pairs = [Gtk.Box(homogeneous=True, spacing=8), Gtk.Box(homogeneous=True, spacing=8)]
         grid = Gtk.FlowBox(selection_mode=Gtk.SelectionMode.NONE, homogeneous=True, max_children_per_line=2,
                            column_spacing=2, row_spacing=2)
@@ -277,16 +277,22 @@ class FolderDetail(Gtk.Box):
             card.set_active(f.options["mode"] == mode)
             card.connect("toggled", self._mode_toggled, mode)
             self.cards[mode] = (result, change)
-            pairs[len(self.cards) > 2].append(card)
-        self.body.append(box(label(_("Compression"), "heading"), grid, spacing=10))
+            if mode == "mai":
+                mai = card
+                mai.set_margin_start(3)  # lines up with the cards above
+                mai.set_margin_end(3)
+            else:
+                pairs[len(self.cards) > 2].append(card)
+        self.body.append(box(label(_("Compression"), "heading"), box(grid, mai, spacing=6), spacing=10))
         if recommended is None and a.duplicates() < 0.01 * a.total:
             self.body.append(label(_("Compressing this folder further would gain next to nothing."), "dim-label", wrap=True))
 
         group = Adw.PreferencesGroup(title=_("Options"))
-        self._switch(group, "skip_known", _("Skip compressed file types"),
-                     _("Videos, music, images and archives from the list in Preferences"))
-        self._switch(group, "skip_smart", _("Skip files that do not shrink"),
-                     _("Decided by testing samples of this folder"))
+        self.list_rows = [
+            self._switch(group, "skip_known", _("Skip compressed file types"),
+                         _("Videos, music, images and archives from the list in Preferences")),
+            self._switch(group, "skip_smart", _("Skip files that do not shrink"),
+                         _("Decided by testing samples of this folder"))]
         if a.shared:
             self._switch(group, "skip_shared", _("Skip files shared with snapshots or copies"))
         self.skip_row = Adw.ActionRow(title=_("Skipped files"), activatable=True)
@@ -344,6 +350,7 @@ class FolderDetail(Gtk.Box):
         row = Adw.SwitchRow(title=title, subtitle=subtitle, active=self.folder.options[key])
         row.connect("notify::active", self._option, key)
         group.add(row)
+        return row
 
     def _option(self, row, _p, key):
         self.folder.options[key] = row.get_active()
@@ -355,6 +362,7 @@ class FolderDetail(Gtk.Box):
         if card.get_active():
             self.folder.options["mode"] = mode
             self.folder.remember()
+            self._refresh_estimates()
 
     def _refresh_estimates(self):
         f, a = self.folder, self.folder.analysis
@@ -366,7 +374,9 @@ class FolderDetail(Gtk.Box):
             change.set_css_classes(["caption", "success" if diff > 0.005 else "dim-label"])
             change.set_label(_("{0} less").format(size(now - estimate)) if diff > 0.005 else
                              _("{0} more").format(size(estimate - now)) if diff < -0.005 else _("no change"))
-        skip = f.skip()
+        for row in self.list_rows:  # Mai judges the content itself
+            row.set_sensitive(f.options["mode"] != "mai")
+        skip = f.skip(f.options["mode"])
         hit = [x.size for x in a.files if not x.fixed and skip(x.path)]
         self.skip_row.set_subtitle(ngettext("{0} file, {1}", "{0} files, {1}", len(hit)).format(len(hit), size(sum(hit))))
 

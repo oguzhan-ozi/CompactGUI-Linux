@@ -144,15 +144,16 @@ def rewrite_uncompressed(path, step):
         os.close(fd)
 
 
-def dedupe(source, target, length, step):
-    """Let two open files share their storage. The kernel locks and compares them byte by byte itself.
+def dedupe(source, target, length, step, source_start=0, target_start=0):
+    """Let two open files, or parts of them, share their storage. The kernel locks and compares them byte by byte itself.
 
     Returns False if they differ or `step()` asks to stop.
     """
     offset = 0
     while offset < length:
         count = min(16 << 20, length - offset)
-        buf = bytearray(struct.pack("=QQHHIqQQiI", offset, count, 1, 0, 0, target, offset, 0, 0, 0))
+        buf = bytearray(struct.pack("=QQHHIqQQiI", source_start + offset, count, 1, 0, 0,
+                                    target, target_start + offset, 0, 0, 0))
         fcntl.ioctl(source, _DEDUPE_RANGE, buf)
         done, status = struct.unpack_from("=Qi", buf, 40)
         if status < 0:
@@ -264,6 +265,8 @@ def _sectors(n):
 def simulate(data, mode):
     """Bytes one 128 KiB chunk occupies on disk after btrfs compresses it with `mode`."""
     kind, _, level = mode.partition(":")
+    if mode == "mai":
+        kind, level = "zstd", "15"
     if kind == "zstd":
         size = _zstd_size(data, int(level or 3))
     else:

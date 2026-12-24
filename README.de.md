@@ -22,6 +22,7 @@ Native GTK4-/libadwaita-Anwendung, die Spiele, Programme und Ordner mit der tran
 - **Überwachte Ordner:** Updates werden in deiner Abwesenheit oder nach Zeitplan erneut komprimiert
 - **Mit Schnappschüssen geteilte Dateien** werden erkannt und übersprungen, weil sie komprimiert mehr Platz bräuchten
 - **Identische Dateien nur einmal gespeichert**, nach Byte-für-Byte-Vergleich durch den Kernel
+- **Mai** („Made with ai“): eigene Methode, die jeden 128-KiB-Block testet und wiederholte Blöcke zwischen Dateien teilt; Linux 6.15 oder neuer
 - **9 Oberflächensprachen** sowie `.deb`-, `.rpm`- und `AppImage`-Pakete
 
 ## Installation
@@ -31,26 +32,26 @@ Lade die Pakete von der Seite [Releases](https://github.com/oguzhan-ozi/CompactG
 **Debian 13+ / Ubuntu 24.04+ / Mint 22+**
 
 ```bash
-sudo apt install ./compactgui-linux_1.1.0_all.deb
+sudo apt install ./compactgui-linux_1.2.0_all.deb
 ```
 
 **Fedora**
 
 ```bash
-sudo dnf install ./compactgui-linux-1.1.0-1.noarch.rpm
+sudo dnf install ./compactgui-linux-1.2.0-1.noarch.rpm
 ```
 
 **openSUSE**
 
 ```bash
-sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.1.0-1.noarch.rpm
+sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.2.0-1.noarch.rpm
 ```
 
 **AppImage** (x86_64)
 
 ```bash
-chmod +x CompactGUI-Linux-1.1.0-x86_64.AppImage
-./CompactGUI-Linux-1.1.0-x86_64.AppImage
+chmod +x CompactGUI-Linux-1.2.0-x86_64.AppImage
+./CompactGUI-Linux-1.2.0-x86_64.AppImage
 ```
 
 **Aus dem Quellcode**

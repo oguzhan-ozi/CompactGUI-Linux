@@ -14,9 +14,9 @@ from dataclasses import dataclass, field
 
 from . import btrfs
 
-MODES = ("lzo", "zstd:3", "zstd:9", "zstd:15")
+MODES = ("lzo", "zstd:3", "zstd:9", "zstd:15", "mai")
 DEFAULT_MODE = "zstd:9"
-MODE_NAMES = {"lzo": "LZO", "zstd:3": "ZSTD 3", "zstd:9": "ZSTD 9", "zstd:15": "ZSTD 15"}
+MODE_NAMES = {"lzo": "LZO", "zstd:3": "ZSTD 3", "zstd:9": "ZSTD 9", "zstd:15": "ZSTD 15", "mai": "Mai"}
 
 GLOBAL_SKIP = (
     ".7z .aac .avi .avif .bik .bk2 .br .bz2 .cab .docx .dmg .flac .flv .gif .gz .heic .jpeg .jpg .jxl "
@@ -28,7 +28,8 @@ _SYSTEM = ("/bin", "/boot", "/dev", "/etc", "/lib", "/lib64", "/proc", "/run", "
 # Removable drives, and the real location of /home and /mnt on image-based distributions
 _USER_MOUNTS = ("/run/media/", "/var/home/", "/var/mnt/", "/var/media/")
 _SAMPLES = 400
-_DEDUPE_MIN = 16 << 10  # sharing smaller files saves less than it costs in metadata
+_DEDUPE_MIN = 16 << 10  # sharing smaller files saves little for the reads it takes; only Mai goes further
+_WORTH = 0.005  # Mai rewrites a file only if at least this share of it goes away
 _STEP = 32 << 20  # bytes handed to the kernel at once: bounds how long pause and cancel take
 
 
@@ -322,7 +323,8 @@ def analyse(folder, history=lambda file: None, samples=_SAMPLES, cancel=None, pr
         if not data:
             return None
         raw = btrfs._sectors(len(data))
-        ratios = {m: btrfs.simulate(data, m) / raw for m in MODES}
+        ratios = {m: btrfs.simulate(data, m) / raw for m in MODES if m != "mai"}
+        ratios["mai"] = ratios["zstd:15"]  # repeated pieces come on top, finding them takes a full read
         current = 1.0
         if encoded:
             mode = history(f) or default
@@ -380,8 +382,12 @@ class Job:
         self.sharing = False  # True during the second phase, which looks for identical files
         self.report = Report()
         rotational = btrfs.is_rotational(analysis.folder)
-        self.threads = threads or (1 if rotational else min(4, os.cpu_count() or 1))
+        cores = os.cpu_count() or 1  # Mai does part of the work itself and gains from more of them
+        self.threads = threads or (1 if rotational else max(1, cores // 2) if mode == "mai" else min(4, cores))
         self.files = []
+        self._packed = set()   # Mai: files that ZSTD 15 has compressed already
+        self._seen = {}        # Mai: fingerprint of a piece -> (file, offset) where it came up first
+        self._repeats = []     # Mai: (file, offset, other file, other offset) of pieces to share
         for f in analysis.files:
             if mode is None:
                 wanted = f.encoded and not f.fixed
@@ -390,6 +396,8 @@ class Job:
                     and history(f) != mode
             if wanted:
                 self.files.append(f)
+                if mode == "mai" and history(f) == "zstd:15":
+                    self._packed.add(f.path)
             else:
                 self.report.skipped += 1
         self.total = sum(f.size for f in self.files)
@@ -461,6 +469,8 @@ class Job:
             with _writable(f.path):
                 if self.mode is None and not self.a.caps.nocompress:
                     btrfs.rewrite_uncompressed(f.path, self._advance)
+                elif self.mode == "mai":
+                    self._mai(f)
                 else:
                     self._defrag(f)
             with self._lock:
@@ -493,14 +503,92 @@ class Job:
         finally:
             os.close(fd)
 
+    def _mai(self, f):
+        """Mai: judge a file by the content of all its 128 KiB pieces instead of by its name.
+
+        A file that would not get smaller is left unwritten. Any other is packed completely at the
+        highest level: btrfs frees an old extent only once all of it is replaced, so packing just the
+        good parts would waste space. Fingerprints reveal pieces that repeat anywhere in the folder.
+        """
+        fd = os.open(f.path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        try:
+            total, saved, packed = os.fstat(fd).st_size, 0, 0
+            repeats = []
+
+            def pack(until):
+                nonlocal packed
+                if f.path not in self._packed:
+                    for start in range(packed, until, _STEP):
+                        btrfs.compress_range(fd, start, min(_STEP, until - start), "zstd", 15)
+                        if total > _STEP:
+                            os.fdatasync(fd)
+                packed = until
+
+            offset = 0
+            while data := os.pread(fd, btrfs.CHUNK, offset):
+                raw = btrfs._sectors(len(data))
+                size = btrfs.simulate(data, "zstd:1")
+                if size == raw:
+                    size = btrfs.simulate(data, "zstd:15")
+                saved += raw - size
+                if btrfs.SECTOR < size < raw and len(data) == btrfs.CHUNK:
+                    key = hashlib.blake2b(data, digest_size=8).digest()
+                    with self._lock:
+                        first = self._seen.setdefault(key, (f, offset))
+                    if first != (f, offset):
+                        repeats.append((*first, f, offset))
+                offset += len(data)
+                if offset - packed >= _STEP and saved > _WORTH * total:
+                    pack(offset)
+                if not self._advance(len(data)):
+                    return
+            if saved > _WORTH * total:
+                pack(offset)
+                with self._lock:
+                    self._repeats += repeats
+        finally:
+            os.close(fd)
+
+    def _share_pieces(self):
+        """Mai: point repeated pieces at their first occurrence. The kernel compares before it shares."""
+        runs = []
+        for a, a_at, b, b_at in sorted(self._repeats, key=lambda r: (r[2].path, r[3])):
+            last = runs and runs[-1]
+            if last and last[0] is a and last[2] is b and last[1] + last[4] == a_at and last[3] + last[4] == b_at:
+                last[4] += btrfs.CHUNK
+            else:
+                runs.append([a, a_at, b, b_at, btrfs.CHUNK])
+        self._restart(sum(r[4] for r in runs))
+        for a, a_at, b, b_at, length in runs:
+            if not self._advance(0):
+                return
+            self.current = b.path
+            with contextlib.suppress(OSError):
+                flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC
+                source = os.open(a.path, flags)
+                try:
+                    target = os.open(b.path, flags)
+                    try:
+                        places = btrfs.extents(source, a_at, a_at + length)[2]
+                        if not places or places != btrfs.extents(target, b_at, b_at + length)[2]:
+                            btrfs.dedupe(source, target, length, lambda: self._advance(0), a_at, b_at)
+                    finally:
+                        os.close(target)
+                finally:
+                    os.close(source)
+            self._advance(length)
+
+    def _restart(self, total):
+        with self._lock:
+            self.sharing, self.done, self.total = True, 0, total
+            self._active, self._since = 0.0, time.monotonic()
+
     def _share(self):
         """Store identical files only once."""
         fresh = {id(f) for f in self.files}
         groups = [sorted(g, key=lambda f: id(f) not in fresh)  # a compressed file makes the best original
-                  for g in _alike(self.a.files, self._cancel)]
-        with self._lock:
-            self.sharing, self.done, self.total = True, 0, sum(f.size for g in groups for f in g)
-            self._active, self._since = 0.0, time.monotonic()
+                  for g in _alike(self.a.files, self._cancel, 0 if self.mode == "mai" else _DEDUPE_MIN)]
+        self._restart(sum(f.size for g in groups for f in g))
         for group in groups:
             originals = []
             for f in group:
@@ -537,7 +625,7 @@ class Job:
         self._since = time.monotonic()
         # The property goes first so files created while we work are covered as well.
         if self.mode is None or self.keep_new is not None:
-            kind = self.mode.partition(":")[0] if self.mode and self.keep_new else None
+            kind = self.mode.partition(":")[0].replace("mai", "zstd") if self.mode and self.keep_new else None
             for root, dirs, names in os.walk(self.a.folder):
                 btrfs.set_property(root, kind)
                 if not kind:
@@ -548,6 +636,8 @@ class Job:
             list(pool.map(self._process, self.files))
         if self.dedupe and self.mode and not self._cancel.is_set():
             self._share()
+            if self.mode == "mai":
+                self._share_pieces()
         try:
             btrfs.sync(self.a.folder)
         except OSError as e:

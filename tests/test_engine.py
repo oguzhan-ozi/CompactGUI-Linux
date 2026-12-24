@@ -213,6 +213,27 @@ class OnDisk(unittest.TestCase):
         with open(self.dir + "/sub/c.pak", "rb") as f:
             self.assertEqual(f.read(), data)
 
+    def test_mai_finds_repeats_and_leaves_hopeless_files_alone(self):
+        shared, r = text(4 << 20), random.Random(9)
+        noisy = b"".join(r.randbytes(8) + b"compactg" for _ in range(500_000))
+        self.put("one.pak", noisy[:2 << 20] + shared)
+        self.put("two.pak", noisy[2 << 20:3 << 20] + shared + noisy[3 << 20:4 << 20])
+        hopeless = self.put("movie.bin", os.urandom(6 << 20))
+        self.put("shrinks.mp4", text(3 << 20, 7))  # the name says video, the content does not
+        self.run_job(None)
+        before, untouched = self.digest(), os.stat(hopeless).st_ctime_ns
+        job = engine.Job(self.analyse(), "mai", dedupe=True)
+        self.assertEqual(job.run().failures, [])
+        after = self.analyse()
+        self.assertEqual(self.digest(), before)
+        self.assertEqual(os.stat(hopeless).st_ctime_ns, untouched)
+        files = {os.path.basename(f.path): f for f in after.files}
+        self.assertEqual(files["movie.bin"].encoded, 0)
+        self.assertGreater(files["shrinks.mp4"].encoded, 2 << 20)
+        self.assertGreaterEqual(files["one.pak"].copied + files["two.pak"].copied, 4 << 20)
+        again = engine.Job(after, "mai", dedupe=True, history=lambda f: "mai")
+        self.assertEqual(again.files, [])
+
     def test_cancel_and_pause(self):
         self.put("big.pak", text(8 << 20) * 40)
         before = self.digest()

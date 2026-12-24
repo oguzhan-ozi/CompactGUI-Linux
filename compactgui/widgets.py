@@ -11,6 +11,7 @@ MODE_HINTS = {
     "zstd:3": lambda: _("Fast, good savings"),
     "zstd:9": lambda: _("Balanced, better savings"),
     "zstd:15": lambda: _("Slowest, best savings"),
+    "mai": lambda: "Made with ai",  # the author's wording, the same in every language
 }
 ERRORS = {
     "missing": lambda: _("This folder does not exist."),

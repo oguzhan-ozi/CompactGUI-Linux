@@ -17,7 +17,7 @@ Native GTK4 / libadwaita app that makes games, programs and folders smaller with
 ## Features
 
 - **No administrator rights:** uses the kernel's own Btrfs interface on files you own. Contents and modification times stay the same.
-- **Know before you compress:** samples the folder and shows the expected size for all four modes, plus the one that fits best.
+- **Know before you compress:** samples the folder and shows the expected size for every mode, plus the one that fits best.
 - **Steam Library:** finds games of native, Flatpak and Snap Steam, shows what each one can save and compresses them with one click.
 - **Watched folders:** compresses game updates again while you are away or on a schedule. New files can also be compressed as they are written.
 - **Snapshot aware:** compressing files shared with snapshots or reflink copies would use *more* space, so they are detected and skipped.
@@ -37,8 +37,24 @@ Native GTK4 / libadwaita app that makes games, programs and folders smaller with
 | ZSTD 3 | Quick results | Good savings, works on every supported kernel |
 | ZSTD 9 | Most folders (default) | Needs Linux 6.15 or newer |
 | ZSTD 15 | Large games you keep | Takes longest to compress, needs Linux 6.15 or newer |
+| **Mai** | The smallest result | Made with ai. Needs Linux 6.15 or newer |
 
 All ZSTD modes read back at about the same speed. A higher mode only takes longer while compressing.
+
+### Mai
+
+Mai is this app's own method, made with ai. The kernel can only read formats it knows, so Mai stores plain Btrfs ZSTD data. What is new is how it decides:
+
+- It tests every 128 KiB piece of a file instead of trusting the file name, so skip lists are not needed.
+- Files that would not get smaller are not written at all.
+- It finds pieces that repeat across *different* files and stores them once. The kernel compares them byte by byte first.
+
+| Copy of a real folder | ZSTD 15 | Mai |
+| :--- | ---: | ---: |
+| Epic Games, 1762 MB | 635 MB in 46 s | 623 MB in 34 s |
+| Program data, 675 MB | 277 MB in 17 s | 269 MB in 14 s |
+
+Both with identical files stored once. Folders without repeats end up about as large as with ZSTD 15. The estimate in the app leaves repeats out, so the result is often a little smaller.
 
 ## Installation
 
@@ -47,26 +63,26 @@ Download the packages from the [Releases](https://github.com/oguzhan-ozi/Compact
 **Debian 13+ / Ubuntu 24.04+ / Mint 22+**
 
 ```bash
-sudo apt install ./compactgui-linux_1.1.0_all.deb
+sudo apt install ./compactgui-linux_1.2.0_all.deb
 ```
 
 **Fedora**
 
 ```bash
-sudo dnf install ./compactgui-linux-1.1.0-1.noarch.rpm
+sudo dnf install ./compactgui-linux-1.2.0-1.noarch.rpm
 ```
 
 **openSUSE**
 
 ```bash
-sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.1.0-1.noarch.rpm
+sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.2.0-1.noarch.rpm
 ```
 
 **AppImage** (x86_64)
 
 ```bash
-chmod +x CompactGUI-Linux-1.1.0-x86_64.AppImage
-./CompactGUI-Linux-1.1.0-x86_64.AppImage
+chmod +x CompactGUI-Linux-1.2.0-x86_64.AppImage
+./CompactGUI-Linux-1.2.0-x86_64.AppImage
 ```
 
 **Build from source**
