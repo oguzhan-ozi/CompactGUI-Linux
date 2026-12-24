@@ -213,11 +213,11 @@ def _fingerprint(path):
         os.close(fd)
 
 
-def _alike(files, cancel):
+def _alike(files, cancel, least=_DEDUPE_MIN):
     """Groups of files that are probably identical."""
     by_size = {}
     for f in files:
-        if f.size >= _DEDUPE_MIN and not f.fixed:
+        if f.size >= least and not f.fixed:
             by_size.setdefault(f.size, []).append(f)
     for same in by_size.values():
         groups = {}
@@ -283,11 +283,11 @@ def analyse(folder, history=lambda file: None, samples=_SAMPLES, cancel=None, pr
         raise FolderError("empty")
 
     rotational = btrfs.is_rotational(folder)
-    if not rotational:  # on a hard disk this hint would cost too many seeks
-        for group in _alike(result.files, cancel):
-            own = [f for f in group if not f.copied]
-            for f in own[1:]:
-                f.duplicate = True
+    # Only a hint for the estimate; on a hard disk small files would cost too many seeks.
+    for group in _alike(result.files, cancel, 1 << 20 if rotational else _DEDUPE_MIN):
+        own = [f for f in group if not f.copied]
+        for f in own[1:]:
+            f.duplicate = True
 
     # Systematic sampling over the bytes, so big files weigh as much as they should.
     offsets, indices, pos = [], [], 0
