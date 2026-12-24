@@ -189,9 +189,6 @@ msgstr "संस्करण {0} उपलब्ध है"
 msgid "View"
 msgstr "देखें"
 
-msgid "Makes games, programs and folders smaller with the transparent compression of Btrfs."
-msgstr "Btrfs के पारदर्शी कंप्रेशन से गेम, प्रोग्राम और फ़ोल्डर छोटे करता है।"
-
 msgid "Based on the idea of"
 msgstr "इस विचार पर आधारित"
 

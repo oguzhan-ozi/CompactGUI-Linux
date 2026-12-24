@@ -189,9 +189,6 @@ msgstr "Version {0} ist verfügbar"
 msgid "View"
 msgstr "Ansehen"
 
-msgid "Makes games, programs and folders smaller with the transparent compression of Btrfs."
-msgstr "Verkleinert Spiele, Programme und Ordner mit der transparenten Komprimierung von Btrfs."
-
 msgid "Based on the idea of"
 msgstr "Beruht auf der Idee von"
 

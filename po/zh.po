@@ -189,9 +189,6 @@ msgstr "版本 {0} 已发布"
 msgid "View"
 msgstr "查看"
 
-msgid "Makes games, programs and folders smaller with the transparent compression of Btrfs."
-msgstr "利用 Btrfs 的透明压缩缩小游戏、程序和文件夹。"
-
 msgid "Based on the idea of"
 msgstr "创意来源"
 

@@ -336,10 +336,8 @@ class App(Adw.Application):
         about = Adw.AboutDialog(
             application_name=APP_NAME, application_icon=APP_ID, version=VERSION, developer_name="Oğuzhan Arslan",
             developers=["Oğuzhan Arslan https://github.com/oguzhan-ozi"], copyright=LICENSE_NOTE,
-            license_type=Gtk.License.GPL_3_0_ONLY, website=f"https://github.com/{REPO}",
-            issue_url=f"https://github.com/{REPO}/issues",
-            comments=_("Makes games, programs and folders smaller with the transparent compression of Btrfs."))
-        about.add_link("github.com/oguzhan-ozi", "https://github.com/oguzhan-ozi")
+            license_type=Gtk.License.GPL_3_0_ONLY, website="https://github.com/oguzhan-ozi",
+            issue_url=f"https://github.com/{REPO}/issues")
         about.add_acknowledgement_section(_("Based on the idea of"), ["CompactGUI (IridiumIO) https://github.com/IridiumIO/CompactGUI"])
         about.present(self.window)
 
