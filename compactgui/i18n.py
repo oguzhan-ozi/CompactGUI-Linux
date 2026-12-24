@@ -15,7 +15,8 @@ def setup(language=""):
     """Call before GTK is imported: `language` also applies to GTK's own strings."""
     global _translation
     if language:
-        os.environ["LANGUAGE"] = language
+        # GTK only has regional versions of these two
+        os.environ["LANGUAGE"] = {"zh": "zh_CN:zh", "pt": "pt_BR:pt"}.get(language, language)
     _translation = gettext.translation("compactgui", LOCALE_DIR, fallback=True)
 
 

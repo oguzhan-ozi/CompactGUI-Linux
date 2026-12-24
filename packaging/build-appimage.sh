@@ -54,6 +54,7 @@ for l in tr fr es pt pt_BR de zh_CN ja hi; do
     [ ! -f "$f" ] || install -Dm644 "$f" "$APPDIR/share/locale/$l/LC_MESSAGES/$d.mo"
   done
 done
+[ -f "$APPDIR/share/locale/tr/LC_MESSAGES/gtk40.mo" ] || { echo "GTK translations missing (language-pack-gnome-*-base)" >&2; exit 1; }
 
 cp "data/$ID.desktop" "$APPDIR/$ID.desktop"
 cp "data/icons/hicolor/scalable/apps/$ID.svg" "$APPDIR/"
