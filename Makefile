@@ -8,14 +8,14 @@ all: $(LANGS:%=compactgui/locale/%/LC_MESSAGES/compactgui.mo)
 
 compactgui/locale/%/LC_MESSAGES/compactgui.mo: po/%.po
 	mkdir -p $(@D)
-	msgfmt -c -o $@ $<
+	msgfmt --check-format -o $@ $<
 
 pot:
 	xgettext -L Python -k_ -kngettext:1,2 --from-code=UTF-8 --no-location -o po/compactgui.pot compactgui/*.py
 
 check: all pot
 	for f in po/*.po; do msgcmp $$f po/compactgui.pot || exit 1; done
-	python3 -m unittest discover -s tests
+	python3 -m unittest discover -v -s tests
 
 install: all
 	install -d $(APPDATA)/compactgui $(DESTDIR)$(PREFIX)/bin

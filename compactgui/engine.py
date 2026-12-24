@@ -294,9 +294,9 @@ class Job:
     """Compress (`mode` set) or uncompress (`mode` None) the files of an analysis."""
 
     def __init__(self, analysis, mode, skip=None, skip_shared=True, history=lambda file: None,
-                 threads=0, keep_new=False):
+                 threads=0, keep_new=None):
         self.a, self.mode = analysis, mode
-        self.keep_new = keep_new
+        self.keep_new = keep_new  # whether btrfs compresses files added later; None leaves that as it is
         self.report = Report()
         rotational = btrfs.is_rotational(analysis.folder)
         self.threads = threads or (1 if rotational else min(4, os.cpu_count() or 1))
@@ -414,8 +414,8 @@ class Job:
     def run(self):
         self._since = time.monotonic()
         # The property goes first so files created while we work are covered as well.
-        if self.mode is None or self.keep_new:
-            kind = self.mode and self.mode.partition(":")[0]
+        if self.mode is None or self.keep_new is not None:
+            kind = self.mode.partition(":")[0] if self.mode and self.keep_new else None
             for root, dirs, names in os.walk(self.a.folder):
                 btrfs.set_property(root, kind)
                 if not kind:

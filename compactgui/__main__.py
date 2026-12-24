@@ -37,7 +37,7 @@ def cli(argv):
         if mode and mode not in before.usable_modes():
             parser.error(f"this kernel supports only: {', '.join(before.usable_modes())}")
         job = engine.Job(before, mode, engine.SkipMatcher(before.folder, args.skip), not args.include_shared,
-                         threads=args.threads, keep_new=args.keep_new)
+                         threads=args.threads, keep_new=args.keep_new or None)
         if not job.has_space():
             print("Not enough free space.", file=sys.stderr)
             return 1

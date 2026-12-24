@@ -88,13 +88,17 @@ class Controller(GObject.Object):
     def find(self, path):
         return next((f for f in self.folders if f.path == path), None)
 
-    def add(self, path, **info):
+    def add(self, path, analysis=None, **info):
         path = os.path.realpath(path)
         folder = self.find(path)
         if not folder:
             folder = Folder(self.store, path, **info)
             self.folders.append(folder)
-            self.analyse(folder)
+            if analysis:  # already measured on the Steam page
+                folder.analysis, folder.state = analysis, READY
+                self._fit_mode(folder)
+            else:
+                self.analyse(folder)
             self.emit("folders-changed")
         return folder
 
@@ -133,10 +137,15 @@ class Controller(GObject.Object):
 
     def _analysed(self, folder, state):
         if folder.state == ANALYSING:
-            modes = folder.analysis.usable_modes() if state == READY else ()
-            if modes and folder.options["mode"] not in modes:
-                folder.options["mode"] = modes[-1]
+            if state == READY:
+                self._fit_mode(folder)
             folder.update(state)
+
+    @staticmethod
+    def _fit_mode(folder):
+        modes = folder.analysis.usable_modes()
+        if folder.options["mode"] not in modes:  # an older kernel
+            folder.options["mode"] = modes[-1]
 
     # --- jobs
     def start(self, folder, mode, quiet=False):

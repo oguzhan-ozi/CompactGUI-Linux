@@ -260,7 +260,7 @@ class App(Adw.Application):
     def do_command_line(self, line):
         args = line.get_arguments()[1:]
         if "--background" in args:
-            if not self.window and self.store.watched():
+            if not self.window and self._needed():
                 self._hold()
             return 0
         self.activate()

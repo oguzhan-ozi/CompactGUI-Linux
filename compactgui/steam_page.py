@@ -114,10 +114,7 @@ class SteamPage(Adw.Bin):
         self.chosen.set_label(ngettext("{0} game selected", "{0} games selected", n).format(n))
 
     def open(self, row, start=False):
-        folder = self.controller.add(row.game.path, name=row.game.name, appid=row.game.appid, cover=row.game.cover)
-        if row.analysis and folder.state == model.ANALYSING and not folder.analysis:
-            folder.analysis = row.analysis  # already measured here
-            folder.update(model.READY)
+        folder = self.controller.add(row.game.path, row.analysis, name=row.game.name, appid=row.game.appid, cover=row.game.cover)
         if start:
             folder.options["mode"] = row.mode
             self.controller.start(folder, row.mode)

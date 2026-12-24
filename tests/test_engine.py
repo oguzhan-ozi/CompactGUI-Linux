@@ -1,4 +1,5 @@
 """Runs against the real filesystem: set CGUI_TEST_DIR to a btrfs folder (default: this checkout)."""
+import faulthandler
 import fcntl
 import functools
 import glob
@@ -68,6 +69,8 @@ class OnDisk(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix=".cgui-test-", dir=BASE)
         self.addCleanup(shutil.rmtree, self.dir)
+        faulthandler.dump_traceback_later(90, exit=True)  # a hanging ioctl should name itself
+        self.addCleanup(faulthandler.cancel_dump_traceback_later)
 
     def put(self, name, data):
         path = os.path.join(self.dir, name)
@@ -189,6 +192,11 @@ class OnDisk(unittest.TestCase):
         self.run_job("zstd:3", keep_new=True)
         p = self.put("sub/new.pak", text(1 << 20, 5))
         self.assertEqual(os.getxattr(p, "btrfs.compression"), b"zstd")
+        self.run_job("zstd:3")
+        self.assertIn("btrfs.compression", os.listxattr(self.dir + "/sub"))
+        self.run_job("zstd:3", keep_new=False)
+        self.assertNotIn("btrfs.compression", os.listxattr(self.dir + "/sub"))
+        self.run_job("zstd:3", keep_new=True)
         self.run_job(None)
         self.assertNotIn("btrfs.compression", os.listxattr(p) + os.listxattr(self.dir + "/sub"))
 

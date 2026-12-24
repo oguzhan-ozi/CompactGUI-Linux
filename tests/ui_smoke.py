@@ -164,6 +164,13 @@ def main():
     wait(lambda: folder.report)
     assert not c.store.folders and not any(f.encoded for f in folder.analysis.files if not f.fixed)
 
+    # One click in the Steam library queues and compresses the game.
+    row = next(r for r in win.steam.rows if r.game.appid == 104)
+    row.action.emit("clicked")
+    game = c.find(row.game.path)
+    wait(lambda: game.report)
+    assert not game.report.failures and row.saved > 0
+
     if SHOTS:
         database = os.environ.get("CGUI_DB")
         if database:
