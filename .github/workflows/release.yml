@@ -1,0 +1,121 @@
+name: Build, test and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gettext rpm file xvfb xauth dbus-x11 btrfs-progs binutils \
+            python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 libzstd1 librsvg2-common adwaita-icon-theme \
+            libgdk-pixbuf2.0-bin libglib2.0-bin libglib2.0-dev-bin libgtk-4-common shared-mime-info ca-certificates
+      - name: Create a btrfs drive for the tests
+        run: |
+          uname -r
+          truncate -s 3G /tmp/btrfs.img
+          mkfs.btrfs -q /tmp/btrfs.img
+          sudo mkdir /mnt/btrfs
+          sudo mount -o loop /tmp/btrfs.img /mnt/btrfs
+          sudo chown "$USER" /mnt/btrfs
+      - name: Test
+        run: |
+          export CGUI_TEST_DIR=/mnt/btrfs PATH=/usr/bin:$PATH
+          make check
+          dbus-run-session -- xvfb-run -a /usr/bin/python3 tests/ui_smoke.py
+      - name: Build packages
+        run: |
+          export PATH=/usr/bin:$PATH APPIMAGE_EXTRACT_AND_RUN=1
+          curl -fsSL -o /tmp/appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x /tmp/appimagetool
+          sudo mv /tmp/appimagetool /usr/local/bin/appimagetool
+          packaging/build-deb.sh
+          packaging/build-rpm.sh
+          packaging/build-appimage.sh
+          ls -l dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: dist/*
+
+  # Installs each package with the distribution's own tools, then compresses a folder and opens the window.
+  packages:
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {image: 'ubuntu:24.04', kind: deb, setup: 'apt-get update -q && apt-get install -qy xvfb xauth dbus /dist/*.deb'}
+          - {image: 'debian:13', kind: deb, setup: 'apt-get update -q && apt-get install -qy xvfb xauth dbus /dist/*.deb'}
+          - {image: 'fedora:latest', kind: rpm, setup: 'dnf install -y xorg-x11-server-Xvfb xauth dbus-daemon /dist/*.rpm'}
+          - {image: 'opensuse/tumbleweed', kind: rpm, setup: 'zypper -n --no-gpg-checks install --allow-unsigned-rpm xvfb-run xauth dbus-1-daemon /dist/*.rpm'}
+          # AppImage on old, new and unusual systems
+          - {image: 'ubuntu:22.04', kind: AppImage, setup: 'apt-get update -q && apt-get install -qy xvfb xauth dbus'}
+          - {image: 'debian:12', kind: AppImage, setup: 'apt-get update -q && apt-get install -qy xvfb xauth dbus'}
+          - {image: 'rockylinux:9', kind: AppImage, setup: 'dnf install -y xorg-x11-server-Xvfb xauth dbus-daemon'}
+          - {image: 'fedora:latest', kind: AppImage, setup: 'dnf install -y xorg-x11-server-Xvfb xauth dbus-daemon'}
+          - {image: 'archlinux:latest', kind: AppImage, setup: 'pacman -Syu --noconfirm xorg-server-xvfb xorg-xauth dbus'}
+          - {image: 'alpine:latest', kind: AppImage, setup: 'apk add xvfb xvfb-run xauth dbus font-dejavu'}
+    name: ${{ matrix.kind }} on ${{ matrix.image }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: dist
+      - name: Create a btrfs drive
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy btrfs-progs
+          truncate -s 1G /tmp/btrfs.img
+          mkfs.btrfs -q /tmp/btrfs.img
+          mkdir /tmp/btrfs
+          sudo mount -o loop /tmp/btrfs.img /tmp/btrfs
+          sudo cp -r /usr/include /tmp/btrfs/game
+      - name: Install and run
+        env:
+          SETUP: ${{ matrix.setup }}
+          APP: ${{ matrix.kind == 'AppImage' && '/dist/app.AppImage' || 'compactgui-linux' }}
+        run: |
+          mv dist/*.AppImage dist/app.AppImage
+          chmod +x dist/app.AppImage
+          cat > dist/run.sh <<'EOF'
+          set -e
+          eval "$SETUP" > /tmp/log 2>&1 || { tail -40 /tmp/log; exit 1; }
+          $APP --version
+          $APP compress /games/game
+          $APP uncompress /games/game
+          timeout 90 dbus-run-session -- xvfb-run -a $APP --self-test /games/game > /tmp/gui 2>&1 || true
+          cat /tmp/gui
+          grep -q "self-test ok" /tmp/gui
+          if grep -q Traceback /tmp/gui; then exit 1; fi
+          EOF
+          docker run --rm -v "$PWD/dist:/dist" -v /tmp/btrfs:/games -e SETUP -e APP -e APPIMAGE_EXTRACT_AND_RUN=1 \
+            ${{ matrix.image }} sh /dist/run.sh
+
+  release:
+    needs: [build, packages]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages
+          path: dist
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true

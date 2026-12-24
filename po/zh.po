@@ -1,0 +1,585 @@
+# zh translation of CompactGUI Linux
+msgid ""
+msgstr ""
+"Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Folders"
+msgstr "文件夹"
+
+msgid "Steam Library"
+msgstr "Steam 库"
+
+msgid "Watched"
+msgstr "监视中"
+
+msgid "Community"
+msgstr "社区"
+
+msgid "Preferences"
+msgstr "首选项"
+
+msgid "About CompactGUI Linux"
+msgstr "关于 CompactGUI Linux"
+
+msgid "Quit"
+msgstr "退出"
+
+msgid "Main menu"
+msgstr "主菜单"
+
+msgid "General"
+msgstr "常规"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "System language"
+msgstr "系统语言"
+
+msgid "Check for new versions"
+msgstr "检查新版本"
+
+msgid "Asks GitHub once at every start"
+msgstr "每次启动时向 GitHub 查询一次"
+
+msgid "Add to the file manager menu"
+msgstr "添加到文件管理器菜单"
+
+msgid "Right-click entry in GNOME Files (under Scripts), Dolphin, Nemo and Caja"
+msgstr "GNOME 文件(“脚本”下)、Dolphin、Nemo 和 Caja 的右键菜单项"
+
+msgid "Tabs"
+msgstr "标签页"
+
+msgid "Hide Steam Library"
+msgstr "隐藏 Steam 库"
+
+msgid "Hide Community"
+msgstr "隐藏社区"
+
+msgid "Compression"
+msgstr "压缩"
+
+msgid "Defaults for new folders"
+msgstr "新文件夹的默认设置"
+
+msgid "Skip compressed file types"
+msgstr "跳过已压缩的文件类型"
+
+msgid "Skip files that do not shrink"
+msgstr "跳过无法缩小的文件"
+
+msgid "Skip files shared with snapshots or copies"
+msgstr "跳过与快照或副本共享的文件"
+
+msgid "Compress new files automatically"
+msgstr "自动压缩新文件"
+
+msgid "Watch this folder"
+msgstr "监视此文件夹"
+
+msgid "Performance and safety"
+msgstr "性能与安全"
+
+msgid "Files processed at once"
+msgstr "同时处理的文件数"
+
+msgid "0 chooses automatically: 1 on hard disks, up to 4 on SSDs"
+msgstr "0 表示自动选择:机械硬盘为 1,固态硬盘最多为 4"
+
+msgid "Work even when space is low"
+msgstr "空间不足时仍然执行"
+
+msgid "Btrfs writes the new copy before it frees the old one"
+msgstr "Btrfs 会先写入新副本,再释放旧副本"
+
+msgid "Compressed file types"
+msgstr "已压缩的文件类型"
+
+msgid "Skipped in every folder unless you say otherwise there."
+msgstr "除非在文件夹中另行指定,否则在所有文件夹中都会跳过。"
+
+msgid "Separate with spaces"
+msgstr "用空格分隔"
+
+msgid "Restore the original list"
+msgstr "恢复原始列表"
+
+msgid "Background"
+msgstr "后台"
+
+msgid "Watched folders"
+msgstr "监视的文件夹"
+
+msgid "Changed files are compressed again with the mode the folder already uses."
+msgstr "更改过的文件会按文件夹原有的模式重新压缩。"
+
+msgid "Run"
+msgstr "运行"
+
+msgid "Never"
+msgstr "从不"
+
+msgid "While I am away"
+msgstr "我离开时"
+
+msgid "On a schedule"
+msgstr "按计划"
+
+msgid "On a schedule, once I am away"
+msgstr "按计划,且我已离开"
+
+msgid "Every … days"
+msgstr "间隔天数"
+
+msgid "At"
+msgstr "时间"
+
+msgid "Hour"
+msgstr "时"
+
+msgid "Minute"
+msgstr "分"
+
+msgid "Start at login"
+msgstr "登录时启动"
+
+msgid "Runs hidden and watches your folders"
+msgstr "隐藏运行并监视您的文件夹"
+
+msgid "Notify when finished"
+msgstr "完成时通知"
+
+msgid "Compress with CompactGUI Linux"
+msgstr "使用 CompactGUI Linux 压缩"
+
+msgid "Restart the program to change the language"
+msgstr "请重新启动程序以更改语言"
+
+msgid "Still running in the background"
+msgstr "仍在后台运行"
+
+msgid "Finishing the current work."
+msgstr "正在完成当前任务。"
+
+msgid "Your watched folders are kept compressed. Use Quit in the menu to stop."
+msgstr "监视的文件夹将保持压缩状态。如需停止,请使用菜单中的“退出”。"
+
+msgid "Compressing"
+msgstr "正在压缩"
+
+msgid "Not enough free space"
+msgstr "可用空间不足"
+
+msgid "Uncompressed"
+msgstr "已解除压缩"
+
+msgid "{0} freed."
+msgstr "已释放 {0}。"
+
+msgid "No additional space was freed."
+msgstr "没有释放更多空间。"
+
+msgid "Version {0} is available"
+msgstr "版本 {0} 已发布"
+
+msgid "View"
+msgstr "查看"
+
+msgid "Makes games, programs and folders smaller with the transparent compression of Btrfs."
+msgstr "利用 Btrfs 的透明压缩缩小游戏、程序和文件夹。"
+
+msgid "Based on the idea of"
+msgstr "创意来源"
+
+msgid "Game"
+msgstr "游戏"
+
+msgid "Reports"
+msgstr "报告数"
+
+msgid "Search by game name or Steam ID"
+msgstr "按游戏名称或 Steam ID 搜索"
+
+msgid "How much games shrank for people using CompactGUI on Windows. ZSTD on Btrfs usually saves as much as LZX or more."
+msgstr "Windows 版 CompactGUI 用户的游戏缩小幅度。Btrfs 上的 ZSTD 通常能节省与 LZX 相当或更多的空间。"
+
+msgid "Results could not be loaded"
+msgstr "无法加载结果"
+
+msgid "Check your internet connection and try again."
+msgstr "请检查网络连接后重试。"
+
+msgid "Try Again"
+msgstr "重试"
+
+msgid "Analysing…"
+msgstr "正在分析…"
+
+msgid "Waiting"
+msgstr "等待中"
+
+msgid "Finishing…"
+msgstr "正在收尾…"
+
+msgid "Paused"
+msgstr "已暂停"
+
+msgid "Cannot be compressed"
+msgstr "无法压缩"
+
+msgid "{0} saved"
+msgstr "已节省 {0}"
+
+msgid "Not compressed"
+msgstr "未压缩"
+
+msgid "Compress All"
+msgstr "全部压缩"
+
+msgid "Add Folder"
+msgstr "添加文件夹"
+
+msgid "Folder"
+msgstr "文件夹"
+
+msgid "Make folders smaller"
+msgstr "让文件夹变小"
+
+msgid "Games and programs keep working exactly as before, they just take up less space. Drop a folder here or choose one."
+msgstr "游戏和程序照常运行,只是占用的空间更少。将文件夹拖到此处,或选择一个。"
+
+msgid "Choose Folder"
+msgstr "选择文件夹"
+
+msgid "Measuring how well this folder compresses…"
+msgstr "正在测量此文件夹的可压缩程度…"
+
+msgid "Open in File Manager"
+msgstr "在文件管理器中打开"
+
+msgid "Analyse Again"
+msgstr "重新分析"
+
+msgid "Use These Options for All Folders"
+msgstr "将这些选项用于所有文件夹"
+
+msgid "Move Up"
+msgstr "上移"
+
+msgid "Move Down"
+msgstr "下移"
+
+msgid "Remove from List"
+msgstr "从列表中移除"
+
+msgid "More options"
+msgstr "更多选项"
+
+msgid "Options applied to all folders"
+msgstr "选项已应用于所有文件夹"
+
+msgid "Space used on disk"
+msgstr "磁盘占用空间"
+
+msgid "on disk"
+msgstr "磁盘占用"
+
+msgid "{0} without compression"
+msgstr "未压缩时为 {0}"
+
+msgid "{0} saved ({1})"
+msgstr "已节省 {0}({1})"
+
+msgid "Not compressed yet"
+msgstr "尚未压缩"
+
+msgid "{0} is shared with snapshots or copies"
+msgstr "{0} 与快照或副本共享"
+
+msgid "Compressing shared files stores them a second time, so free space shrinks until the snapshots or copies are gone."
+msgstr "压缩共享文件会再存储一份,因此在删除快照或副本之前,可用空间会减少。"
+
+msgid "{0} item cannot be read"
+msgid_plural "{0} items cannot be read"
+msgstr[0] "{0} 个项目无法读取"
+
+msgid "They are left out of the numbers shown here."
+msgstr "这些项目未计入此处显示的数字。"
+
+msgid "Best fit"
+msgstr "最合适"
+
+msgid "Needs Linux 6.15 or newer"
+msgstr "需要 Linux 6.15 或更新版本"
+
+msgid "Compressing this folder further would gain next to nothing."
+msgstr "进一步压缩此文件夹几乎没有收益。"
+
+msgid "Options"
+msgstr "选项"
+
+msgid "Videos, music, images and archives from the list in Preferences"
+msgstr "首选项列表中的视频、音乐、图片和压缩包"
+
+msgid "Decided by testing samples of this folder"
+msgstr "通过测试此文件夹的样本来判断"
+
+msgid "Skipped files"
+msgstr "跳过的文件"
+
+msgid "Btrfs compresses files added later as they are written"
+msgstr "Btrfs 会在写入时压缩之后添加的文件"
+
+msgid "Compress again in the background after updates"
+msgstr "更新后在后台重新压缩"
+
+msgid "Compress"
+msgstr "压缩"
+
+msgid "Uncompress"
+msgstr "解除压缩"
+
+msgid "Free up some space, or turn off this check in Preferences."
+msgstr "请释放一些空间,或在首选项中关闭此检查。"
+
+msgid "Stopped"
+msgstr "已停止"
+
+msgid "Files finished so far stay as they are now."
+msgstr "已完成的文件保持现状。"
+
+msgid "The folder uses {0} more space."
+msgstr "该文件夹多占用了 {0}。"
+
+msgid "Compressed"
+msgstr "已压缩"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "{0} file was not changed"
+msgid_plural "{0} files were not changed"
+msgstr[0] "{0} 个文件未更改"
+
+msgid "{0} less"
+msgstr "减少 {0}"
+
+msgid "{0} more"
+msgstr "增加 {0}"
+
+msgid "no change"
+msgstr "无变化"
+
+msgid "{0} file, {1}"
+msgid_plural "{0} files, {1}"
+msgstr[0] "{0} 个文件,{1}"
+
+msgid "Uncompressing"
+msgstr "正在解除压缩"
+
+msgid "Compressing with {0}"
+msgstr "正在使用 {0} 压缩"
+
+msgid "Waiting for the folders before it"
+msgstr "正在等待前面的文件夹"
+
+msgid "You can keep using the computer, and even the files in this folder."
+msgstr "您可以继续使用电脑,甚至使用此文件夹中的文件。"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Resume"
+msgstr "继续"
+
+msgid "Pause"
+msgstr "暂停"
+
+msgid "Estimating time…"
+msgstr "正在估算时间…"
+
+msgid "Own patterns"
+msgstr "自定义规则"
+
+msgid "A file type (.pak), a file or folder name, or a path such as movies/*.bin"
+msgstr "文件类型(.pak)、文件或文件夹名称,或 movies/*.bin 之类的路径"
+
+msgid "Add a pattern"
+msgstr "添加规则"
+
+msgid "File types in this folder"
+msgstr "此文件夹中的文件类型"
+
+msgid "Checked types are skipped."
+msgstr "选中的类型会被跳过。"
+
+msgid "shrinks by {0}"
+msgstr "可缩小 {0}"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Search games"
+msgstr "搜索游戏"
+
+msgid "All games"
+msgstr "所有游戏"
+
+msgid "Worth compressing"
+msgstr "值得压缩"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Possible savings"
+msgstr "可节省空间"
+
+msgid "Sort by"
+msgstr "排序方式"
+
+msgid "Show"
+msgstr "显示"
+
+msgid "Reload"
+msgstr "重新加载"
+
+msgid "No games match."
+msgstr "没有匹配的游戏。"
+
+msgid "Compress Selected"
+msgstr "压缩所选"
+
+msgid "No Steam games found"
+msgstr "未找到 Steam 游戏"
+
+msgid "Games installed with Steam, including the Flatpak and Snap versions, appear here. Add other games as folders."
+msgstr "通过 Steam(包括 Flatpak 和 Snap 版本)安装的游戏会显示在这里。其他游戏请作为文件夹添加。"
+
+msgid "{0} game"
+msgid_plural "{0} games"
+msgstr[0] "{0} 个游戏"
+
+msgid "{0} more possible"
+msgstr "还可节省 {0}"
+
+msgid "{0} game selected"
+msgid_plural "{0} games selected"
+msgstr[0] "已选择 {0} 个游戏"
+
+msgid "Select {0}"
+msgstr "选择 {0}"
+
+msgid "{0} on disk"
+msgstr "磁盘占用 {0}"
+
+msgid "Steam is updating it"
+msgstr "Steam 正在更新"
+
+msgid "Nothing more to gain"
+msgstr "已无可节省空间"
+
+msgid "{0} more possible with {1}"
+msgstr "使用 {1} 还可节省 {0}"
+
+msgid "In the queue"
+msgstr "已在队列中"
+
+msgid "Check Now"
+msgstr "立即检查"
+
+msgid "Compress Changes"
+msgstr "压缩更改"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "saved in watched folders"
+msgstr "监视的文件夹已节省"
+
+msgid "Background Settings"
+msgstr "后台设置"
+
+msgid "Nothing is watched yet"
+msgstr "尚未监视任何文件夹"
+
+msgid "Turn on “Watch this folder” before compressing. Game updates then get compressed again while you are away."
+msgstr "压缩前请开启“监视此文件夹”。之后游戏更新会在您离开时重新压缩。"
+
+msgid "Working…"
+msgstr "正在处理…"
+
+msgid "Drive or folder not available"
+msgstr "驱动器或文件夹不可用"
+
+msgid "{0} file changed since, {1}"
+msgid_plural "{0} files changed since, {1}"
+msgstr[0] "此后有 {0} 个文件更改,{1}"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Stop watching"
+msgstr "停止监视"
+
+msgid "Background compression is off."
+msgstr "后台压缩已关闭。"
+
+msgid "Runs when you have been away for 5 minutes and pauses when you return."
+msgstr "在您离开 5 分钟后运行,返回时暂停。"
+
+msgid "Next run: {0}"
+msgstr "下次运行:{0}"
+
+msgid "Next run: {0}, once you are away"
+msgstr "下次运行:{0},待您离开后"
+
+msgid "Fastest, smallest savings"
+msgstr "最快,节省最少"
+
+msgid "Fast, good savings"
+msgstr "快速,节省较多"
+
+msgid "Balanced, better savings"
+msgstr "均衡,节省更多"
+
+msgid "Slowest, best savings"
+msgstr "最慢,节省最多"
+
+msgid "This folder does not exist."
+msgstr "此文件夹不存在。"
+
+msgid "System folders cannot be compressed here."
+msgstr "此处无法压缩系统文件夹。"
+
+msgid "This folder is not on a Btrfs drive. Transparent compression needs Btrfs; ext4 and NTFS do not offer it."
+msgstr "此文件夹不在 Btrfs 驱动器上。透明压缩需要 Btrfs;ext4 和 NTFS 不提供此功能。"
+
+msgid "You do not have permission to change this folder."
+msgstr "您没有更改此文件夹的权限。"
+
+msgid "This folder contains no files."
+msgstr "此文件夹中没有文件。"
+
+msgid "{0}%"
+msgstr "{0}%"
+
+msgid "less than a minute left"
+msgstr "剩余不到一分钟"
+
+msgid "about {0} minute left"
+msgid_plural "about {0} minutes left"
+msgstr[0] "大约剩余 {0} 分钟"
+
+msgid "about {0} hour left"
+msgid_plural "about {0} hours left"
+msgstr[0] "大约剩余 {0} 小时"
+
+msgid "Choose a folder"
+msgstr "选择文件夹"

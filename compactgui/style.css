@@ -1,0 +1,7 @@
+.size-bar trough, .size-bar progress { min-height: 14px; border-radius: 7px; }
+.mode-card { padding: 12px; border-radius: 12px; }
+.mode-card:checked { background-color: alpha(@accent_bg_color, 0.13); box-shadow: inset 0 0 0 2px @accent_bg_color; }
+.cover { border-radius: 8px; }
+.tag { font-size: smaller; font-weight: bold; padding: 1px 8px; border-radius: 99px;
+       background-color: @accent_bg_color; color: @accent_fg_color; }
+.big-number { font-size: 2.2em; font-weight: 800; }

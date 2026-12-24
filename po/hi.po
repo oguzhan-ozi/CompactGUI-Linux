@@ -1,0 +1,593 @@
+# hi translation of CompactGUI Linux
+msgid ""
+msgstr ""
+"Language: hi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Folders"
+msgstr "फ़ोल्डर"
+
+msgid "Steam Library"
+msgstr "Steam लाइब्रेरी"
+
+msgid "Watched"
+msgstr "निगरानी में"
+
+msgid "Community"
+msgstr "समुदाय"
+
+msgid "Preferences"
+msgstr "प्राथमिकताएँ"
+
+msgid "About CompactGUI Linux"
+msgstr "CompactGUI Linux के बारे में"
+
+msgid "Quit"
+msgstr "बंद करें"
+
+msgid "Main menu"
+msgstr "मुख्य मेन्यू"
+
+msgid "General"
+msgstr "सामान्य"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "System language"
+msgstr "सिस्टम की भाषा"
+
+msgid "Check for new versions"
+msgstr "नए संस्करण जाँचें"
+
+msgid "Asks GitHub once at every start"
+msgstr "हर बार शुरू होने पर एक बार GitHub से पूछता है"
+
+msgid "Add to the file manager menu"
+msgstr "फ़ाइल मैनेजर के मेन्यू में जोड़ें"
+
+msgid "Right-click entry in GNOME Files (under Scripts), Dolphin, Nemo and Caja"
+msgstr "GNOME Files (Scripts में), Dolphin, Nemo और Caja में राइट-क्लिक विकल्प"
+
+msgid "Tabs"
+msgstr "टैब"
+
+msgid "Hide Steam Library"
+msgstr "Steam लाइब्रेरी छिपाएँ"
+
+msgid "Hide Community"
+msgstr "समुदाय छिपाएँ"
+
+msgid "Compression"
+msgstr "कंप्रेशन"
+
+msgid "Defaults for new folders"
+msgstr "नए फ़ोल्डरों के लिए डिफ़ॉल्ट"
+
+msgid "Skip compressed file types"
+msgstr "पहले से कंप्रेस्ड फ़ाइल प्रकार छोड़ें"
+
+msgid "Skip files that do not shrink"
+msgstr "जो फ़ाइलें छोटी नहीं होतीं उन्हें छोड़ें"
+
+msgid "Skip files shared with snapshots or copies"
+msgstr "स्नैपशॉट या कॉपी के साथ साझा फ़ाइलें छोड़ें"
+
+msgid "Compress new files automatically"
+msgstr "नई फ़ाइलें अपने आप कंप्रेस करें"
+
+msgid "Watch this folder"
+msgstr "इस फ़ोल्डर पर नज़र रखें"
+
+msgid "Performance and safety"
+msgstr "प्रदर्शन और सुरक्षा"
+
+msgid "Files processed at once"
+msgstr "एक साथ प्रोसेस होने वाली फ़ाइलें"
+
+msgid "0 chooses automatically: 1 on hard disks, up to 4 on SSDs"
+msgstr "0 अपने आप चुनता है: हार्ड डिस्क पर 1, SSD पर 4 तक"
+
+msgid "Work even when space is low"
+msgstr "जगह कम होने पर भी काम करें"
+
+msgid "Btrfs writes the new copy before it frees the old one"
+msgstr "Btrfs पुरानी कॉपी हटाने से पहले नई कॉपी लिखता है"
+
+msgid "Compressed file types"
+msgstr "कंप्रेस्ड फ़ाइल प्रकार"
+
+msgid "Skipped in every folder unless you say otherwise there."
+msgstr "हर फ़ोल्डर में छोड़े जाते हैं, जब तक वहाँ कुछ और न चुना जाए।"
+
+msgid "Separate with spaces"
+msgstr "स्पेस से अलग करें"
+
+msgid "Restore the original list"
+msgstr "मूल सूची वापस लाएँ"
+
+msgid "Background"
+msgstr "बैकग्राउंड"
+
+msgid "Watched folders"
+msgstr "निगरानी वाले फ़ोल्डर"
+
+msgid "Changed files are compressed again with the mode the folder already uses."
+msgstr "बदली हुई फ़ाइलें फ़ोल्डर के मौजूदा मोड से फिर कंप्रेस होती हैं।"
+
+msgid "Run"
+msgstr "चलाएँ"
+
+msgid "Never"
+msgstr "कभी नहीं"
+
+msgid "While I am away"
+msgstr "जब मैं दूर रहूँ"
+
+msgid "On a schedule"
+msgstr "तय समय पर"
+
+msgid "On a schedule, once I am away"
+msgstr "तय समय पर, जब मैं दूर रहूँ"
+
+msgid "Every … days"
+msgstr "कितने दिन में एक बार"
+
+msgid "At"
+msgstr "समय"
+
+msgid "Hour"
+msgstr "घंटा"
+
+msgid "Minute"
+msgstr "मिनट"
+
+msgid "Start at login"
+msgstr "लॉगिन पर शुरू करें"
+
+msgid "Runs hidden and watches your folders"
+msgstr "छिपकर चलता है और आपके फ़ोल्डरों पर नज़र रखता है"
+
+msgid "Notify when finished"
+msgstr "पूरा होने पर सूचना दें"
+
+msgid "Compress with CompactGUI Linux"
+msgstr "CompactGUI Linux से कंप्रेस करें"
+
+msgid "Restart the program to change the language"
+msgstr "भाषा बदलने के लिए प्रोग्राम फिर से शुरू करें"
+
+msgid "Still running in the background"
+msgstr "बैकग्राउंड में अब भी चल रहा है"
+
+msgid "Finishing the current work."
+msgstr "मौजूदा काम पूरा हो रहा है।"
+
+msgid "Your watched folders are kept compressed. Use Quit in the menu to stop."
+msgstr "निगरानी वाले फ़ोल्डर कंप्रेस्ड रखे जाते हैं। रोकने के लिए मेन्यू में “बंद करें” चुनें।"
+
+msgid "Compressing"
+msgstr "कंप्रेस हो रहा है"
+
+msgid "Not enough free space"
+msgstr "पर्याप्त खाली जगह नहीं है"
+
+msgid "Uncompressed"
+msgstr "कंप्रेशन हटाया गया"
+
+msgid "{0} freed."
+msgstr "{0} जगह खाली हुई।"
+
+msgid "No additional space was freed."
+msgstr "कोई अतिरिक्त जगह खाली नहीं हुई।"
+
+msgid "Version {0} is available"
+msgstr "संस्करण {0} उपलब्ध है"
+
+msgid "View"
+msgstr "देखें"
+
+msgid "Makes games, programs and folders smaller with the transparent compression of Btrfs."
+msgstr "Btrfs के पारदर्शी कंप्रेशन से गेम, प्रोग्राम और फ़ोल्डर छोटे करता है।"
+
+msgid "Based on the idea of"
+msgstr "इस विचार पर आधारित"
+
+msgid "Game"
+msgstr "गेम"
+
+msgid "Reports"
+msgstr "रिपोर्ट"
+
+msgid "Search by game name or Steam ID"
+msgstr "गेम के नाम या Steam ID से खोजें"
+
+msgid "How much games shrank for people using CompactGUI on Windows. ZSTD on Btrfs usually saves as much as LZX or more."
+msgstr "Windows पर CompactGUI इस्तेमाल करने वालों के गेम कितने छोटे हुए। Btrfs पर ZSTD आम तौर पर LZX जितनी या उससे ज़्यादा जगह बचाता है।"
+
+msgid "Results could not be loaded"
+msgstr "नतीजे लोड नहीं हो सके"
+
+msgid "Check your internet connection and try again."
+msgstr "इंटरनेट कनेक्शन जाँचें और फिर कोशिश करें।"
+
+msgid "Try Again"
+msgstr "फिर कोशिश करें"
+
+msgid "Analysing…"
+msgstr "जाँच हो रही है…"
+
+msgid "Waiting"
+msgstr "इंतज़ार में"
+
+msgid "Finishing…"
+msgstr "पूरा हो रहा है…"
+
+msgid "Paused"
+msgstr "रुका हुआ"
+
+msgid "Cannot be compressed"
+msgstr "कंप्रेस नहीं हो सकता"
+
+msgid "{0} saved"
+msgstr "{0} की बचत"
+
+msgid "Not compressed"
+msgstr "कंप्रेस नहीं है"
+
+msgid "Compress All"
+msgstr "सभी कंप्रेस करें"
+
+msgid "Add Folder"
+msgstr "फ़ोल्डर जोड़ें"
+
+msgid "Folder"
+msgstr "फ़ोल्डर"
+
+msgid "Make folders smaller"
+msgstr "फ़ोल्डर छोटे करें"
+
+msgid "Games and programs keep working exactly as before, they just take up less space. Drop a folder here or choose one."
+msgstr "गेम और प्रोग्राम पहले जैसे ही चलते हैं, बस कम जगह लेते हैं। यहाँ कोई फ़ोल्डर छोड़ें या चुनें।"
+
+msgid "Choose Folder"
+msgstr "फ़ोल्डर चुनें"
+
+msgid "Measuring how well this folder compresses…"
+msgstr "मापा जा रहा है कि यह फ़ोल्डर कितना कंप्रेस होता है…"
+
+msgid "Open in File Manager"
+msgstr "फ़ाइल मैनेजर में खोलें"
+
+msgid "Analyse Again"
+msgstr "फिर से जाँचें"
+
+msgid "Use These Options for All Folders"
+msgstr "ये विकल्प सभी फ़ोल्डरों पर लगाएँ"
+
+msgid "Move Up"
+msgstr "ऊपर ले जाएँ"
+
+msgid "Move Down"
+msgstr "नीचे ले जाएँ"
+
+msgid "Remove from List"
+msgstr "सूची से हटाएँ"
+
+msgid "More options"
+msgstr "और विकल्प"
+
+msgid "Options applied to all folders"
+msgstr "विकल्प सभी फ़ोल्डरों पर लागू हुए"
+
+msgid "Space used on disk"
+msgstr "डिस्क पर इस्तेमाल जगह"
+
+msgid "on disk"
+msgstr "डिस्क पर"
+
+msgid "{0} without compression"
+msgstr "कंप्रेशन के बिना {0}"
+
+msgid "{0} saved ({1})"
+msgstr "{0} की बचत ({1})"
+
+msgid "Not compressed yet"
+msgstr "अभी कंप्रेस नहीं हुआ"
+
+msgid "{0} is shared with snapshots or copies"
+msgstr "{0} स्नैपशॉट या कॉपी के साथ साझा है"
+
+msgid "Compressing shared files stores them a second time, so free space shrinks until the snapshots or copies are gone."
+msgstr "साझा फ़ाइलें कंप्रेस करने पर दूसरी बार सहेजी जाती हैं, इसलिए स्नैपशॉट या कॉपी हटने तक खाली जगह घटती है।"
+
+msgid "{0} item cannot be read"
+msgid_plural "{0} items cannot be read"
+msgstr[0] "{0} आइटम पढ़ा नहीं जा सकता"
+msgstr[1] "{0} आइटम पढ़े नहीं जा सकते"
+
+msgid "They are left out of the numbers shown here."
+msgstr "ये यहाँ दिखाई गई संख्याओं में शामिल नहीं हैं।"
+
+msgid "Best fit"
+msgstr "सबसे सही"
+
+msgid "Needs Linux 6.15 or newer"
+msgstr "Linux 6.15 या नया ज़रूरी है"
+
+msgid "Compressing this folder further would gain next to nothing."
+msgstr "इस फ़ोल्डर को और कंप्रेस करने से लगभग कुछ नहीं बचेगा।"
+
+msgid "Options"
+msgstr "विकल्प"
+
+msgid "Videos, music, images and archives from the list in Preferences"
+msgstr "प्राथमिकताओं की सूची वाले वीडियो, संगीत, चित्र और आर्काइव"
+
+msgid "Decided by testing samples of this folder"
+msgstr "इस फ़ोल्डर के नमूने जाँचकर तय होता है"
+
+msgid "Skipped files"
+msgstr "छोड़ी गई फ़ाइलें"
+
+msgid "Btrfs compresses files added later as they are written"
+msgstr "बाद में जोड़ी गई फ़ाइलें Btrfs लिखते समय ही कंप्रेस करता है"
+
+msgid "Compress again in the background after updates"
+msgstr "अपडेट के बाद बैकग्राउंड में फिर कंप्रेस करें"
+
+msgid "Compress"
+msgstr "कंप्रेस करें"
+
+msgid "Uncompress"
+msgstr "कंप्रेशन हटाएँ"
+
+msgid "Free up some space, or turn off this check in Preferences."
+msgstr "कुछ जगह खाली करें या प्राथमिकताओं में यह जाँच बंद करें।"
+
+msgid "Stopped"
+msgstr "रोका गया"
+
+msgid "Files finished so far stay as they are now."
+msgstr "पूरी हो चुकी फ़ाइलें जैसी हैं वैसी ही रहेंगी।"
+
+msgid "The folder uses {0} more space."
+msgstr "फ़ोल्डर {0} ज़्यादा जगह लेता है।"
+
+msgid "Compressed"
+msgstr "कंप्रेस हो गया"
+
+msgid "Done"
+msgstr "पूरा हुआ"
+
+msgid "{0} file was not changed"
+msgid_plural "{0} files were not changed"
+msgstr[0] "{0} फ़ाइल नहीं बदली गई"
+msgstr[1] "{0} फ़ाइलें नहीं बदली गईं"
+
+msgid "{0} less"
+msgstr "{0} कम"
+
+msgid "{0} more"
+msgstr "{0} ज़्यादा"
+
+msgid "no change"
+msgstr "कोई बदलाव नहीं"
+
+msgid "{0} file, {1}"
+msgid_plural "{0} files, {1}"
+msgstr[0] "{0} फ़ाइल, {1}"
+msgstr[1] "{0} फ़ाइलें, {1}"
+
+msgid "Uncompressing"
+msgstr "कंप्रेशन हट रहा है"
+
+msgid "Compressing with {0}"
+msgstr "{0} से कंप्रेस हो रहा है"
+
+msgid "Waiting for the folders before it"
+msgstr "पहले वाले फ़ोल्डरों का इंतज़ार है"
+
+msgid "You can keep using the computer, and even the files in this folder."
+msgstr "आप कंप्यूटर और इस फ़ोल्डर की फ़ाइलें भी इस्तेमाल करते रह सकते हैं।"
+
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgid "Resume"
+msgstr "जारी रखें"
+
+msgid "Pause"
+msgstr "रोकें"
+
+msgid "Estimating time…"
+msgstr "समय का अनुमान लग रहा है…"
+
+msgid "Own patterns"
+msgstr "अपने पैटर्न"
+
+msgid "A file type (.pak), a file or folder name, or a path such as movies/*.bin"
+msgstr "फ़ाइल प्रकार (.pak), फ़ाइल या फ़ोल्डर का नाम, या movies/*.bin जैसा पाथ"
+
+msgid "Add a pattern"
+msgstr "पैटर्न जोड़ें"
+
+msgid "File types in this folder"
+msgstr "इस फ़ोल्डर के फ़ाइल प्रकार"
+
+msgid "Checked types are skipped."
+msgstr "चुने हुए प्रकार छोड़े जाते हैं।"
+
+msgid "shrinks by {0}"
+msgstr "{0} छोटा होता है"
+
+msgid "Remove"
+msgstr "हटाएँ"
+
+msgid "Search games"
+msgstr "गेम खोजें"
+
+msgid "All games"
+msgstr "सभी गेम"
+
+msgid "Worth compressing"
+msgstr "कंप्रेस करने लायक"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "Size"
+msgstr "आकार"
+
+msgid "Possible savings"
+msgstr "संभावित बचत"
+
+msgid "Sort by"
+msgstr "क्रम"
+
+msgid "Show"
+msgstr "दिखाएँ"
+
+msgid "Reload"
+msgstr "फिर लोड करें"
+
+msgid "No games match."
+msgstr "कोई गेम नहीं मिला।"
+
+msgid "Compress Selected"
+msgstr "चुने हुए कंप्रेस करें"
+
+msgid "No Steam games found"
+msgstr "कोई Steam गेम नहीं मिला"
+
+msgid "Games installed with Steam, including the Flatpak and Snap versions, appear here. Add other games as folders."
+msgstr "Steam से इंस्टॉल किए गए गेम, Flatpak और Snap संस्करणों सहित, यहाँ दिखते हैं। दूसरे गेम फ़ोल्डर के रूप में जोड़ें।"
+
+msgid "{0} game"
+msgid_plural "{0} games"
+msgstr[0] "{0} गेम"
+msgstr[1] "{0} गेम"
+
+msgid "{0} more possible"
+msgstr "{0} और बच सकता है"
+
+msgid "{0} game selected"
+msgid_plural "{0} games selected"
+msgstr[0] "{0} गेम चुना गया"
+msgstr[1] "{0} गेम चुने गए"
+
+msgid "Select {0}"
+msgstr "{0} चुनें"
+
+msgid "{0} on disk"
+msgstr "डिस्क पर {0}"
+
+msgid "Steam is updating it"
+msgstr "Steam इसे अपडेट कर रहा है"
+
+msgid "Nothing more to gain"
+msgstr "अब और बचत नहीं"
+
+msgid "{0} more possible with {1}"
+msgstr "{1} से {0} और बच सकता है"
+
+msgid "In the queue"
+msgstr "कतार में"
+
+msgid "Check Now"
+msgstr "अभी जाँचें"
+
+msgid "Compress Changes"
+msgstr "बदलाव कंप्रेस करें"
+
+msgid "Stop"
+msgstr "रोकें"
+
+msgid "saved in watched folders"
+msgstr "निगरानी वाले फ़ोल्डरों में बचत"
+
+msgid "Background Settings"
+msgstr "बैकग्राउंड सेटिंग"
+
+msgid "Nothing is watched yet"
+msgstr "अभी किसी फ़ोल्डर पर नज़र नहीं है"
+
+msgid "Turn on “Watch this folder” before compressing. Game updates then get compressed again while you are away."
+msgstr "कंप्रेस करने से पहले “इस फ़ोल्डर पर नज़र रखें” चालू करें। फिर गेम के अपडेट आपके दूर रहने पर दोबारा कंप्रेस होंगे।"
+
+msgid "Working…"
+msgstr "काम चल रहा है…"
+
+msgid "Drive or folder not available"
+msgstr "ड्राइव या फ़ोल्डर उपलब्ध नहीं है"
+
+msgid "{0} file changed since, {1}"
+msgid_plural "{0} files changed since, {1}"
+msgstr[0] "तब से {0} फ़ाइल बदली, {1}"
+msgstr[1] "तब से {0} फ़ाइलें बदलीं, {1}"
+
+msgid "Open"
+msgstr "खोलें"
+
+msgid "Stop watching"
+msgstr "निगरानी बंद करें"
+
+msgid "Background compression is off."
+msgstr "बैकग्राउंड कंप्रेशन बंद है।"
+
+msgid "Runs when you have been away for 5 minutes and pauses when you return."
+msgstr "आपके 5 मिनट दूर रहने पर चलता है और लौटने पर रुक जाता है।"
+
+msgid "Next run: {0}"
+msgstr "अगली बार: {0}"
+
+msgid "Next run: {0}, once you are away"
+msgstr "अगली बार: {0}, जब आप दूर हों"
+
+msgid "Fastest, smallest savings"
+msgstr "सबसे तेज़, सबसे कम बचत"
+
+msgid "Fast, good savings"
+msgstr "तेज़, अच्छी बचत"
+
+msgid "Balanced, better savings"
+msgstr "संतुलित, बेहतर बचत"
+
+msgid "Slowest, best savings"
+msgstr "सबसे धीमा, सबसे ज़्यादा बचत"
+
+msgid "This folder does not exist."
+msgstr "यह फ़ोल्डर मौजूद नहीं है।"
+
+msgid "System folders cannot be compressed here."
+msgstr "सिस्टम फ़ोल्डर यहाँ कंप्रेस नहीं किए जा सकते।"
+
+msgid "This folder is not on a Btrfs drive. Transparent compression needs Btrfs; ext4 and NTFS do not offer it."
+msgstr "यह फ़ोल्डर Btrfs ड्राइव पर नहीं है। पारदर्शी कंप्रेशन के लिए Btrfs चाहिए; ext4 और NTFS में यह सुविधा नहीं है।"
+
+msgid "You do not have permission to change this folder."
+msgstr "आपको इस फ़ोल्डर को बदलने की अनुमति नहीं है।"
+
+msgid "This folder contains no files."
+msgstr "इस फ़ोल्डर में कोई फ़ाइल नहीं है।"
+
+msgid "{0}%"
+msgstr "{0}%"
+
+msgid "less than a minute left"
+msgstr "एक मिनट से कम बाकी"
+
+msgid "about {0} minute left"
+msgid_plural "about {0} minutes left"
+msgstr[0] "लगभग {0} मिनट बाकी"
+msgstr[1] "लगभग {0} मिनट बाकी"
+
+msgid "about {0} hour left"
+msgid_plural "about {0} hours left"
+msgstr[0] "लगभग {0} घंटा बाकी"
+msgstr[1] "लगभग {0} घंटे बाकी"
+
+msgid "Choose a folder"
+msgstr "एक फ़ोल्डर चुनें"

@@ -1,0 +1,6 @@
+__pycache__/
+/compactgui/locale/
+/build/
+/dist/
+/po/*.mo
+.cgui-*

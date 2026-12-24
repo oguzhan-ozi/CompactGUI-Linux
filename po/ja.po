@@ -1,0 +1,585 @@
+# ja translation of CompactGUI Linux
+msgid ""
+msgstr ""
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Folders"
+msgstr "フォルダー"
+
+msgid "Steam Library"
+msgstr "Steam ライブラリ"
+
+msgid "Watched"
+msgstr "監視中"
+
+msgid "Community"
+msgstr "コミュニティ"
+
+msgid "Preferences"
+msgstr "設定"
+
+msgid "About CompactGUI Linux"
+msgstr "CompactGUI Linux について"
+
+msgid "Quit"
+msgstr "終了"
+
+msgid "Main menu"
+msgstr "メインメニュー"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "System language"
+msgstr "システムの言語"
+
+msgid "Check for new versions"
+msgstr "新しいバージョンを確認"
+
+msgid "Asks GitHub once at every start"
+msgstr "起動するたびに GitHub へ 1 回問い合わせます"
+
+msgid "Add to the file manager menu"
+msgstr "ファイルマネージャーのメニューに追加"
+
+msgid "Right-click entry in GNOME Files (under Scripts), Dolphin, Nemo and Caja"
+msgstr "GNOME ファイル(「スクリプト」内)、Dolphin、Nemo、Caja の右クリック項目"
+
+msgid "Tabs"
+msgstr "タブ"
+
+msgid "Hide Steam Library"
+msgstr "Steam ライブラリを隠す"
+
+msgid "Hide Community"
+msgstr "コミュニティを隠す"
+
+msgid "Compression"
+msgstr "圧縮"
+
+msgid "Defaults for new folders"
+msgstr "新しいフォルダーの既定値"
+
+msgid "Skip compressed file types"
+msgstr "圧縮済みのファイル形式をスキップ"
+
+msgid "Skip files that do not shrink"
+msgstr "小さくならないファイルをスキップ"
+
+msgid "Skip files shared with snapshots or copies"
+msgstr "スナップショットやコピーと共有しているファイルをスキップ"
+
+msgid "Compress new files automatically"
+msgstr "新しいファイルを自動的に圧縮"
+
+msgid "Watch this folder"
+msgstr "このフォルダーを監視"
+
+msgid "Performance and safety"
+msgstr "性能と安全性"
+
+msgid "Files processed at once"
+msgstr "同時に処理するファイル数"
+
+msgid "0 chooses automatically: 1 on hard disks, up to 4 on SSDs"
+msgstr "0 は自動選択: ハードディスクは 1、SSD は最大 4"
+
+msgid "Work even when space is low"
+msgstr "空き容量が少なくても実行"
+
+msgid "Btrfs writes the new copy before it frees the old one"
+msgstr "Btrfs は古いコピーを解放する前に新しいコピーを書き込みます"
+
+msgid "Compressed file types"
+msgstr "圧縮済みのファイル形式"
+
+msgid "Skipped in every folder unless you say otherwise there."
+msgstr "フォルダー側で指定しない限り、すべてのフォルダーでスキップします。"
+
+msgid "Separate with spaces"
+msgstr "空白で区切ってください"
+
+msgid "Restore the original list"
+msgstr "元のリストに戻す"
+
+msgid "Background"
+msgstr "バックグラウンド"
+
+msgid "Watched folders"
+msgstr "監視中のフォルダー"
+
+msgid "Changed files are compressed again with the mode the folder already uses."
+msgstr "変更されたファイルは、フォルダーで使用中のモードで再び圧縮されます。"
+
+msgid "Run"
+msgstr "実行"
+
+msgid "Never"
+msgstr "しない"
+
+msgid "While I am away"
+msgstr "離席中"
+
+msgid "On a schedule"
+msgstr "スケジュール"
+
+msgid "On a schedule, once I am away"
+msgstr "スケジュール(離席中のみ)"
+
+msgid "Every … days"
+msgstr "実行間隔(日)"
+
+msgid "At"
+msgstr "時刻"
+
+msgid "Hour"
+msgstr "時"
+
+msgid "Minute"
+msgstr "分"
+
+msgid "Start at login"
+msgstr "ログイン時に起動"
+
+msgid "Runs hidden and watches your folders"
+msgstr "非表示で動作し、フォルダーを監視します"
+
+msgid "Notify when finished"
+msgstr "完了時に通知"
+
+msgid "Compress with CompactGUI Linux"
+msgstr "CompactGUI Linux で圧縮"
+
+msgid "Restart the program to change the language"
+msgstr "言語を変更するにはプログラムを再起動してください"
+
+msgid "Still running in the background"
+msgstr "バックグラウンドで動作中"
+
+msgid "Finishing the current work."
+msgstr "現在の作業を完了しています。"
+
+msgid "Your watched folders are kept compressed. Use Quit in the menu to stop."
+msgstr "監視中のフォルダーは圧縮された状態に保たれます。停止するにはメニューの「終了」を使ってください。"
+
+msgid "Compressing"
+msgstr "圧縮中"
+
+msgid "Not enough free space"
+msgstr "空き容量が足りません"
+
+msgid "Uncompressed"
+msgstr "圧縮を解除しました"
+
+msgid "{0} freed."
+msgstr "{0} の空きができました。"
+
+msgid "No additional space was freed."
+msgstr "空き容量は増えませんでした。"
+
+msgid "Version {0} is available"
+msgstr "バージョン {0} が利用できます"
+
+msgid "View"
+msgstr "表示"
+
+msgid "Makes games, programs and folders smaller with the transparent compression of Btrfs."
+msgstr "Btrfs の透過圧縮でゲーム、プログラム、フォルダーを小さくします。"
+
+msgid "Based on the idea of"
+msgstr "元になったアイデア"
+
+msgid "Game"
+msgstr "ゲーム"
+
+msgid "Reports"
+msgstr "報告数"
+
+msgid "Search by game name or Steam ID"
+msgstr "ゲーム名または Steam ID で検索"
+
+msgid "How much games shrank for people using CompactGUI on Windows. ZSTD on Btrfs usually saves as much as LZX or more."
+msgstr "Windows 版 CompactGUI の利用者のゲームがどれだけ小さくなったかを示します。Btrfs の ZSTD は通常、LZX と同等以上に節約できます。"
+
+msgid "Results could not be loaded"
+msgstr "結果を読み込めませんでした"
+
+msgid "Check your internet connection and try again."
+msgstr "インターネット接続を確認して、もう一度お試しください。"
+
+msgid "Try Again"
+msgstr "再試行"
+
+msgid "Analysing…"
+msgstr "分析中…"
+
+msgid "Waiting"
+msgstr "待機中"
+
+msgid "Finishing…"
+msgstr "仕上げ中…"
+
+msgid "Paused"
+msgstr "一時停止中"
+
+msgid "Cannot be compressed"
+msgstr "圧縮できません"
+
+msgid "{0} saved"
+msgstr "{0} 節約"
+
+msgid "Not compressed"
+msgstr "未圧縮"
+
+msgid "Compress All"
+msgstr "すべて圧縮"
+
+msgid "Add Folder"
+msgstr "フォルダーを追加"
+
+msgid "Folder"
+msgstr "フォルダー"
+
+msgid "Make folders smaller"
+msgstr "フォルダーを小さくしましょう"
+
+msgid "Games and programs keep working exactly as before, they just take up less space. Drop a folder here or choose one."
+msgstr "ゲームやプログラムはこれまでどおり動作し、使用する容量だけが減ります。ここにフォルダーをドロップするか、選択してください。"
+
+msgid "Choose Folder"
+msgstr "フォルダーを選択"
+
+msgid "Measuring how well this folder compresses…"
+msgstr "このフォルダーがどれだけ圧縮できるか測定しています…"
+
+msgid "Open in File Manager"
+msgstr "ファイルマネージャーで開く"
+
+msgid "Analyse Again"
+msgstr "もう一度分析"
+
+msgid "Use These Options for All Folders"
+msgstr "この設定をすべてのフォルダーに使う"
+
+msgid "Move Up"
+msgstr "上へ移動"
+
+msgid "Move Down"
+msgstr "下へ移動"
+
+msgid "Remove from List"
+msgstr "リストから削除"
+
+msgid "More options"
+msgstr "その他のオプション"
+
+msgid "Options applied to all folders"
+msgstr "すべてのフォルダーに設定を適用しました"
+
+msgid "Space used on disk"
+msgstr "ディスク使用量"
+
+msgid "on disk"
+msgstr "ディスク上"
+
+msgid "{0} without compression"
+msgstr "圧縮なしで {0}"
+
+msgid "{0} saved ({1})"
+msgstr "{0} 節約 ({1})"
+
+msgid "Not compressed yet"
+msgstr "まだ圧縮されていません"
+
+msgid "{0} is shared with snapshots or copies"
+msgstr "{0} がスナップショットやコピーと共有されています"
+
+msgid "Compressing shared files stores them a second time, so free space shrinks until the snapshots or copies are gone."
+msgstr "共有ファイルを圧縮するともう 1 つ保存されるため、スナップショットやコピーを削除するまで空き容量が減ります。"
+
+msgid "{0} item cannot be read"
+msgid_plural "{0} items cannot be read"
+msgstr[0] "{0} 個の項目を読み取れません"
+
+msgid "They are left out of the numbers shown here."
+msgstr "ここに表示されている数値には含まれていません。"
+
+msgid "Best fit"
+msgstr "最適"
+
+msgid "Needs Linux 6.15 or newer"
+msgstr "Linux 6.15 以降が必要です"
+
+msgid "Compressing this folder further would gain next to nothing."
+msgstr "このフォルダーをさらに圧縮しても、ほとんど効果はありません。"
+
+msgid "Options"
+msgstr "オプション"
+
+msgid "Videos, music, images and archives from the list in Preferences"
+msgstr "設定のリストにある動画、音楽、画像、アーカイブ"
+
+msgid "Decided by testing samples of this folder"
+msgstr "このフォルダーのサンプルを試して判断します"
+
+msgid "Skipped files"
+msgstr "スキップするファイル"
+
+msgid "Btrfs compresses files added later as they are written"
+msgstr "後から追加されたファイルを Btrfs が書き込み時に圧縮します"
+
+msgid "Compress again in the background after updates"
+msgstr "更新後にバックグラウンドで再び圧縮します"
+
+msgid "Compress"
+msgstr "圧縮"
+
+msgid "Uncompress"
+msgstr "圧縮を解除"
+
+msgid "Free up some space, or turn off this check in Preferences."
+msgstr "空き容量を増やすか、設定でこの確認をオフにしてください。"
+
+msgid "Stopped"
+msgstr "停止しました"
+
+msgid "Files finished so far stay as they are now."
+msgstr "完了済みのファイルは現在の状態のままです。"
+
+msgid "The folder uses {0} more space."
+msgstr "フォルダーの使用量が {0} 増えました。"
+
+msgid "Compressed"
+msgstr "圧縮しました"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "{0} file was not changed"
+msgid_plural "{0} files were not changed"
+msgstr[0] "{0} 個のファイルは変更されませんでした"
+
+msgid "{0} less"
+msgstr "{0} 減"
+
+msgid "{0} more"
+msgstr "{0} 増"
+
+msgid "no change"
+msgstr "変化なし"
+
+msgid "{0} file, {1}"
+msgid_plural "{0} files, {1}"
+msgstr[0] "{0} 個のファイル、{1}"
+
+msgid "Uncompressing"
+msgstr "圧縮を解除中"
+
+msgid "Compressing with {0}"
+msgstr "{0} で圧縮中"
+
+msgid "Waiting for the folders before it"
+msgstr "前のフォルダーを待っています"
+
+msgid "You can keep using the computer, and even the files in this folder."
+msgstr "コンピューターも、このフォルダーのファイルも、そのまま使い続けられます。"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Resume"
+msgstr "再開"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Estimating time…"
+msgstr "時間を計算中…"
+
+msgid "Own patterns"
+msgstr "独自のパターン"
+
+msgid "A file type (.pak), a file or folder name, or a path such as movies/*.bin"
+msgstr "ファイル形式 (.pak)、ファイル名やフォルダー名、または movies/*.bin のようなパス"
+
+msgid "Add a pattern"
+msgstr "パターンを追加"
+
+msgid "File types in this folder"
+msgstr "このフォルダーのファイル形式"
+
+msgid "Checked types are skipped."
+msgstr "チェックした形式はスキップされます。"
+
+msgid "shrinks by {0}"
+msgstr "{0} 縮小"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Search games"
+msgstr "ゲームを検索"
+
+msgid "All games"
+msgstr "すべてのゲーム"
+
+msgid "Worth compressing"
+msgstr "圧縮する価値あり"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Possible savings"
+msgstr "節約できる容量"
+
+msgid "Sort by"
+msgstr "並べ替え"
+
+msgid "Show"
+msgstr "表示"
+
+msgid "Reload"
+msgstr "再読み込み"
+
+msgid "No games match."
+msgstr "一致するゲームはありません。"
+
+msgid "Compress Selected"
+msgstr "選択したゲームを圧縮"
+
+msgid "No Steam games found"
+msgstr "Steam のゲームが見つかりません"
+
+msgid "Games installed with Steam, including the Flatpak and Snap versions, appear here. Add other games as folders."
+msgstr "Flatpak 版や Snap 版を含む Steam でインストールしたゲームがここに表示されます。他のゲームはフォルダーとして追加してください。"
+
+msgid "{0} game"
+msgid_plural "{0} games"
+msgstr[0] "{0} 本のゲーム"
+
+msgid "{0} more possible"
+msgstr "さらに {0} 節約可能"
+
+msgid "{0} game selected"
+msgid_plural "{0} games selected"
+msgstr[0] "{0} 本のゲームを選択中"
+
+msgid "Select {0}"
+msgstr "{0} を選択"
+
+msgid "{0} on disk"
+msgstr "ディスク上 {0}"
+
+msgid "Steam is updating it"
+msgstr "Steam が更新中です"
+
+msgid "Nothing more to gain"
+msgstr "これ以上は節約できません"
+
+msgid "{0} more possible with {1}"
+msgstr "{1} でさらに {0} 節約可能"
+
+msgid "In the queue"
+msgstr "キューに追加済み"
+
+msgid "Check Now"
+msgstr "今すぐ確認"
+
+msgid "Compress Changes"
+msgstr "変更分を圧縮"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "saved in watched folders"
+msgstr "監視中のフォルダーで節約"
+
+msgid "Background Settings"
+msgstr "バックグラウンドの設定"
+
+msgid "Nothing is watched yet"
+msgstr "監視中のフォルダーはありません"
+
+msgid "Turn on “Watch this folder” before compressing. Game updates then get compressed again while you are away."
+msgstr "圧縮する前に「このフォルダーを監視」をオンにしてください。ゲームの更新が離席中に再び圧縮されます。"
+
+msgid "Working…"
+msgstr "作業中…"
+
+msgid "Drive or folder not available"
+msgstr "ドライブまたはフォルダーを利用できません"
+
+msgid "{0} file changed since, {1}"
+msgid_plural "{0} files changed since, {1}"
+msgstr[0] "その後 {0} 個のファイルが変更されました、{1}"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Stop watching"
+msgstr "監視をやめる"
+
+msgid "Background compression is off."
+msgstr "バックグラウンド圧縮はオフです。"
+
+msgid "Runs when you have been away for 5 minutes and pauses when you return."
+msgstr "5 分間離席すると実行し、戻ると一時停止します。"
+
+msgid "Next run: {0}"
+msgstr "次回の実行: {0}"
+
+msgid "Next run: {0}, once you are away"
+msgstr "次回の実行: {0}(離席後)"
+
+msgid "Fastest, smallest savings"
+msgstr "最速、節約は最小"
+
+msgid "Fast, good savings"
+msgstr "高速、十分に節約"
+
+msgid "Balanced, better savings"
+msgstr "バランス型、より節約"
+
+msgid "Slowest, best savings"
+msgstr "最も遅い、節約は最大"
+
+msgid "This folder does not exist."
+msgstr "このフォルダーは存在しません。"
+
+msgid "System folders cannot be compressed here."
+msgstr "システムフォルダーはここでは圧縮できません。"
+
+msgid "This folder is not on a Btrfs drive. Transparent compression needs Btrfs; ext4 and NTFS do not offer it."
+msgstr "このフォルダーは Btrfs ドライブ上にありません。透過圧縮には Btrfs が必要です。ext4 と NTFS にはこの機能がありません。"
+
+msgid "You do not have permission to change this folder."
+msgstr "このフォルダーを変更する権限がありません。"
+
+msgid "This folder contains no files."
+msgstr "このフォルダーにはファイルがありません。"
+
+msgid "{0}%"
+msgstr "{0}%"
+
+msgid "less than a minute left"
+msgstr "残り 1 分未満"
+
+msgid "about {0} minute left"
+msgid_plural "about {0} minutes left"
+msgstr[0] "残り約 {0} 分"
+
+msgid "about {0} hour left"
+msgid_plural "about {0} hours left"
+msgstr[0] "残り約 {0} 時間"
+
+msgid "Choose a folder"
+msgstr "フォルダーを選択"

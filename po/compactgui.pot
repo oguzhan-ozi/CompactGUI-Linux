@@ -1,0 +1,648 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 18:10+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+msgid "Folders"
+msgstr ""
+
+msgid "Steam Library"
+msgstr ""
+
+msgid "Watched"
+msgstr ""
+
+msgid "Community"
+msgstr ""
+
+msgid "Preferences"
+msgstr ""
+
+msgid "About CompactGUI Linux"
+msgstr ""
+
+msgid "Quit"
+msgstr ""
+
+msgid "Main menu"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "System language"
+msgstr ""
+
+msgid "Check for new versions"
+msgstr ""
+
+msgid "Asks GitHub once at every start"
+msgstr ""
+
+msgid "Add to the file manager menu"
+msgstr ""
+
+msgid ""
+"Right-click entry in GNOME Files (under Scripts), Dolphin, Nemo and Caja"
+msgstr ""
+
+msgid "Tabs"
+msgstr ""
+
+msgid "Hide Steam Library"
+msgstr ""
+
+msgid "Hide Community"
+msgstr ""
+
+msgid "Compression"
+msgstr ""
+
+msgid "Defaults for new folders"
+msgstr ""
+
+msgid "Skip compressed file types"
+msgstr ""
+
+msgid "Skip files that do not shrink"
+msgstr ""
+
+msgid "Skip files shared with snapshots or copies"
+msgstr ""
+
+msgid "Compress new files automatically"
+msgstr ""
+
+msgid "Watch this folder"
+msgstr ""
+
+msgid "Performance and safety"
+msgstr ""
+
+msgid "Files processed at once"
+msgstr ""
+
+msgid "0 chooses automatically: 1 on hard disks, up to 4 on SSDs"
+msgstr ""
+
+msgid "Work even when space is low"
+msgstr ""
+
+msgid "Btrfs writes the new copy before it frees the old one"
+msgstr ""
+
+msgid "Compressed file types"
+msgstr ""
+
+msgid "Skipped in every folder unless you say otherwise there."
+msgstr ""
+
+msgid "Separate with spaces"
+msgstr ""
+
+msgid "Restore the original list"
+msgstr ""
+
+msgid "Background"
+msgstr ""
+
+msgid "Watched folders"
+msgstr ""
+
+msgid ""
+"Changed files are compressed again with the mode the folder already uses."
+msgstr ""
+
+msgid "Run"
+msgstr ""
+
+msgid "Never"
+msgstr ""
+
+msgid "While I am away"
+msgstr ""
+
+msgid "On a schedule"
+msgstr ""
+
+msgid "On a schedule, once I am away"
+msgstr ""
+
+msgid "Every … days"
+msgstr ""
+
+msgid "At"
+msgstr ""
+
+msgid "Hour"
+msgstr ""
+
+msgid "Minute"
+msgstr ""
+
+msgid "Start at login"
+msgstr ""
+
+msgid "Runs hidden and watches your folders"
+msgstr ""
+
+msgid "Notify when finished"
+msgstr ""
+
+msgid "Compress with CompactGUI Linux"
+msgstr ""
+
+msgid "Restart the program to change the language"
+msgstr ""
+
+msgid "Still running in the background"
+msgstr ""
+
+msgid "Finishing the current work."
+msgstr ""
+
+msgid "Your watched folders are kept compressed. Use Quit in the menu to stop."
+msgstr ""
+
+msgid "Compressing"
+msgstr ""
+
+msgid "Not enough free space"
+msgstr ""
+
+msgid "Uncompressed"
+msgstr ""
+
+#, python-brace-format
+msgid "{0} freed."
+msgstr ""
+
+msgid "No additional space was freed."
+msgstr ""
+
+#, python-brace-format
+msgid "Version {0} is available"
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid ""
+"Makes games, programs and folders smaller with the transparent compression "
+"of Btrfs."
+msgstr ""
+
+msgid "Based on the idea of"
+msgstr ""
+
+msgid "Game"
+msgstr ""
+
+msgid "Reports"
+msgstr ""
+
+msgid "Search by game name or Steam ID"
+msgstr ""
+
+msgid ""
+"How much games shrank for people using CompactGUI on Windows. ZSTD on Btrfs "
+"usually saves as much as LZX or more."
+msgstr ""
+
+msgid "Results could not be loaded"
+msgstr ""
+
+msgid "Check your internet connection and try again."
+msgstr ""
+
+msgid "Try Again"
+msgstr ""
+
+msgid "Analysing…"
+msgstr ""
+
+msgid "Waiting"
+msgstr ""
+
+msgid "Finishing…"
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Cannot be compressed"
+msgstr ""
+
+#, python-brace-format
+msgid "{0} saved"
+msgstr ""
+
+msgid "Not compressed"
+msgstr ""
+
+msgid "Compress All"
+msgstr ""
+
+msgid "Add Folder"
+msgstr ""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Make folders smaller"
+msgstr ""
+
+msgid ""
+"Games and programs keep working exactly as before, they just take up less "
+"space. Drop a folder here or choose one."
+msgstr ""
+
+msgid "Choose Folder"
+msgstr ""
+
+msgid "Measuring how well this folder compresses…"
+msgstr ""
+
+msgid "Open in File Manager"
+msgstr ""
+
+msgid "Analyse Again"
+msgstr ""
+
+msgid "Use These Options for All Folders"
+msgstr ""
+
+msgid "Move Up"
+msgstr ""
+
+msgid "Move Down"
+msgstr ""
+
+msgid "Remove from List"
+msgstr ""
+
+msgid "More options"
+msgstr ""
+
+msgid "Options applied to all folders"
+msgstr ""
+
+msgid "Space used on disk"
+msgstr ""
+
+msgid "on disk"
+msgstr ""
+
+#, python-brace-format
+msgid "{0} without compression"
+msgstr ""
+
+#, python-brace-format
+msgid "{0} saved ({1})"
+msgstr ""
+
+msgid "Not compressed yet"
+msgstr ""
+
+#, python-brace-format
+msgid "{0} is shared with snapshots or copies"
+msgstr ""
+
+msgid ""
+"Compressing shared files stores them a second time, so free space shrinks "
+"until the snapshots or copies are gone."
+msgstr ""
+
+#, python-brace-format
+msgid "{0} item cannot be read"
+msgid_plural "{0} items cannot be read"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "They are left out of the numbers shown here."
+msgstr ""
+
+msgid "Best fit"
+msgstr ""
+
+msgid "Needs Linux 6.15 or newer"
+msgstr ""
+
+msgid "Compressing this folder further would gain next to nothing."
+msgstr ""
+
+msgid "Options"
+msgstr ""
+
+msgid "Videos, music, images and archives from the list in Preferences"
+msgstr ""
+
+msgid "Decided by testing samples of this folder"
+msgstr ""
+
+msgid "Skipped files"
+msgstr ""
+
+msgid "Btrfs compresses files added later as they are written"
+msgstr ""
+
+msgid "Compress again in the background after updates"
+msgstr ""
+
+msgid "Compress"
+msgstr ""
+
+msgid "Uncompress"
+msgstr ""
+
+msgid "Free up some space, or turn off this check in Preferences."
+msgstr ""
+
+msgid "Stopped"
+msgstr ""
+
+msgid "Files finished so far stay as they are now."
+msgstr ""
+
+#, python-brace-format
+msgid "The folder uses {0} more space."
+msgstr ""
+
+msgid "Compressed"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+#, python-brace-format
+msgid "{0} file was not changed"
+msgid_plural "{0} files were not changed"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{0} less"
+msgstr ""
+
+#, python-brace-format
+msgid "{0} more"
+msgstr ""
+
+msgid "no change"
+msgstr ""
+
+#, python-brace-format
+msgid "{0} file, {1}"
+msgid_plural "{0} files, {1}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Uncompressing"
+msgstr ""
+
+#, python-brace-format
+msgid "Compressing with {0}"
+msgstr ""
+
+msgid "Waiting for the folders before it"
+msgstr ""
+
+msgid "You can keep using the computer, and even the files in this folder."
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Resume"
+msgstr ""
+
+msgid "Pause"
+msgstr ""
+
+msgid "Estimating time…"
+msgstr ""
+
+msgid "Own patterns"
+msgstr ""
+
+msgid ""
+"A file type (.pak), a file or folder name, or a path such as movies/*.bin"
+msgstr ""
+
+msgid "Add a pattern"
+msgstr ""
+
+msgid "File types in this folder"
+msgstr ""
+
+msgid "Checked types are skipped."
+msgstr ""
+
+#, python-brace-format
+msgid "shrinks by {0}"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Search games"
+msgstr ""
+
+msgid "All games"
+msgstr ""
+
+msgid "Worth compressing"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Possible savings"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Reload"
+msgstr ""
+
+msgid "No games match."
+msgstr ""
+
+msgid "Compress Selected"
+msgstr ""
+
+msgid "No Steam games found"
+msgstr ""
+
+msgid ""
+"Games installed with Steam, including the Flatpak and Snap versions, appear "
+"here. Add other games as folders."
+msgstr ""
+
+#, python-brace-format
+msgid "{0} game"
+msgid_plural "{0} games"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "{0} more possible"
+msgstr ""
+
+#, python-brace-format
+msgid "{0} game selected"
+msgid_plural "{0} games selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "Select {0}"
+msgstr ""
+
+#, python-brace-format
+msgid "{0} on disk"
+msgstr ""
+
+msgid "Steam is updating it"
+msgstr ""
+
+msgid "Nothing more to gain"
+msgstr ""
+
+#, python-brace-format
+msgid "{0} more possible with {1}"
+msgstr ""
+
+msgid "In the queue"
+msgstr ""
+
+msgid "Check Now"
+msgstr ""
+
+msgid "Compress Changes"
+msgstr ""
+
+msgid "Stop"
+msgstr ""
+
+msgid "saved in watched folders"
+msgstr ""
+
+msgid "Background Settings"
+msgstr ""
+
+msgid "Nothing is watched yet"
+msgstr ""
+
+msgid ""
+"Turn on “Watch this folder” before compressing. Game updates then get "
+"compressed again while you are away."
+msgstr ""
+
+msgid "Working…"
+msgstr ""
+
+msgid "Drive or folder not available"
+msgstr ""
+
+#, python-brace-format
+msgid "{0} file changed since, {1}"
+msgid_plural "{0} files changed since, {1}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Stop watching"
+msgstr ""
+
+msgid "Background compression is off."
+msgstr ""
+
+msgid "Runs when you have been away for 5 minutes and pauses when you return."
+msgstr ""
+
+#, python-brace-format
+msgid "Next run: {0}"
+msgstr ""
+
+#, python-brace-format
+msgid "Next run: {0}, once you are away"
+msgstr ""
+
+msgid "Fastest, smallest savings"
+msgstr ""
+
+msgid "Fast, good savings"
+msgstr ""
+
+msgid "Balanced, better savings"
+msgstr ""
+
+msgid "Slowest, best savings"
+msgstr ""
+
+msgid "This folder does not exist."
+msgstr ""
+
+msgid "System folders cannot be compressed here."
+msgstr ""
+
+msgid ""
+"This folder is not on a Btrfs drive. Transparent compression needs Btrfs; "
+"ext4 and NTFS do not offer it."
+msgstr ""
+
+msgid "You do not have permission to change this folder."
+msgstr ""
+
+msgid "This folder contains no files."
+msgstr ""
+
+#, python-brace-format
+msgid "{0}%"
+msgstr ""
+
+msgid "less than a minute left"
+msgstr ""
+
+#, python-brace-format
+msgid "about {0} minute left"
+msgid_plural "about {0} minutes left"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "about {0} hour left"
+msgid_plural "about {0} hours left"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Choose a folder"
+msgstr ""

@@ -1,0 +1,27 @@
+[Desktop Entry]
+Type=Application
+Name=CompactGUI Linux
+GenericName=Folder Compressor
+GenericName[tr]=Klasör Sıkıştırıcı
+GenericName[fr]=Compresseur de dossiers
+GenericName[es]=Compresor de carpetas
+GenericName[pt]=Compressor de pastas
+GenericName[de]=Ordnerkomprimierung
+GenericName[zh]=文件夹压缩工具
+GenericName[ja]=フォルダー圧縮ツール
+GenericName[hi]=फ़ोल्डर कंप्रेसर
+Comment=Make games and folders smaller with Btrfs compression
+Comment[tr]=Oyunları ve klasörleri Btrfs sıkıştırmasıyla küçültün
+Comment[fr]=Réduire la taille des jeux et dossiers avec la compression Btrfs
+Comment[es]=Reduce juegos y carpetas con la compresión de Btrfs
+Comment[pt]=Reduza jogos e pastas com a compressão do Btrfs
+Comment[de]=Spiele und Ordner mit Btrfs-Komprimierung verkleinern
+Comment[zh]=使用 Btrfs 压缩缩小游戏和文件夹
+Comment[ja]=Btrfs の圧縮でゲームやフォルダーを小さくします
+Comment[hi]=Btrfs कंप्रेशन से गेम और फ़ोल्डर छोटे करें
+Exec=compactgui-linux %F
+Icon=io.github.oguzhan_ozi.CompactGUILinux
+Terminal=false
+Categories=Utility;GTK;
+Keywords=btrfs;compress;zstd;steam;games;disk;space;
+StartupNotify=true

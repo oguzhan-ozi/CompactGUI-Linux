@@ -1,0 +1,593 @@
+# fr translation of CompactGUI Linux
+msgid ""
+msgstr ""
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Folders"
+msgstr "Dossiers"
+
+msgid "Steam Library"
+msgstr "Bibliothèque Steam"
+
+msgid "Watched"
+msgstr "Surveillés"
+
+msgid "Community"
+msgstr "Communauté"
+
+msgid "Preferences"
+msgstr "Préférences"
+
+msgid "About CompactGUI Linux"
+msgstr "À propos de CompactGUI Linux"
+
+msgid "Quit"
+msgstr "Quitter"
+
+msgid "Main menu"
+msgstr "Menu principal"
+
+msgid "General"
+msgstr "Général"
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "System language"
+msgstr "Langue du système"
+
+msgid "Check for new versions"
+msgstr "Rechercher les nouvelles versions"
+
+msgid "Asks GitHub once at every start"
+msgstr "Interroge GitHub une fois à chaque démarrage"
+
+msgid "Add to the file manager menu"
+msgstr "Ajouter au menu du gestionnaire de fichiers"
+
+msgid "Right-click entry in GNOME Files (under Scripts), Dolphin, Nemo and Caja"
+msgstr "Entrée du clic droit dans Fichiers de GNOME (sous Scripts), Dolphin, Nemo et Caja"
+
+msgid "Tabs"
+msgstr "Onglets"
+
+msgid "Hide Steam Library"
+msgstr "Masquer la bibliothèque Steam"
+
+msgid "Hide Community"
+msgstr "Masquer la communauté"
+
+msgid "Compression"
+msgstr "Compression"
+
+msgid "Defaults for new folders"
+msgstr "Réglages par défaut des nouveaux dossiers"
+
+msgid "Skip compressed file types"
+msgstr "Ignorer les types de fichiers déjà compressés"
+
+msgid "Skip files that do not shrink"
+msgstr "Ignorer les fichiers qui ne rétrécissent pas"
+
+msgid "Skip files shared with snapshots or copies"
+msgstr "Ignorer les fichiers partagés avec des instantanés ou des copies"
+
+msgid "Compress new files automatically"
+msgstr "Compresser automatiquement les nouveaux fichiers"
+
+msgid "Watch this folder"
+msgstr "Surveiller ce dossier"
+
+msgid "Performance and safety"
+msgstr "Performances et sécurité"
+
+msgid "Files processed at once"
+msgstr "Fichiers traités en même temps"
+
+msgid "0 chooses automatically: 1 on hard disks, up to 4 on SSDs"
+msgstr "0 choisit automatiquement : 1 sur disque dur, jusqu'à 4 sur SSD"
+
+msgid "Work even when space is low"
+msgstr "Travailler même si l'espace est faible"
+
+msgid "Btrfs writes the new copy before it frees the old one"
+msgstr "Btrfs écrit la nouvelle copie avant de libérer l'ancienne"
+
+msgid "Compressed file types"
+msgstr "Types de fichiers compressés"
+
+msgid "Skipped in every folder unless you say otherwise there."
+msgstr "Ignorés dans chaque dossier, sauf indication contraire dans celui-ci."
+
+msgid "Separate with spaces"
+msgstr "Séparer par des espaces"
+
+msgid "Restore the original list"
+msgstr "Rétablir la liste d'origine"
+
+msgid "Background"
+msgstr "Arrière-plan"
+
+msgid "Watched folders"
+msgstr "Dossiers surveillés"
+
+msgid "Changed files are compressed again with the mode the folder already uses."
+msgstr "Les fichiers modifiés sont recompressés avec le mode déjà utilisé par le dossier."
+
+msgid "Run"
+msgstr "Exécuter"
+
+msgid "Never"
+msgstr "Jamais"
+
+msgid "While I am away"
+msgstr "En mon absence"
+
+msgid "On a schedule"
+msgstr "Selon un horaire"
+
+msgid "On a schedule, once I am away"
+msgstr "Selon un horaire, en mon absence"
+
+msgid "Every … days"
+msgstr "Tous les … jours"
+
+msgid "At"
+msgstr "À"
+
+msgid "Hour"
+msgstr "Heure"
+
+msgid "Minute"
+msgstr "Minute"
+
+msgid "Start at login"
+msgstr "Démarrer à l'ouverture de session"
+
+msgid "Runs hidden and watches your folders"
+msgstr "S'exécute en arrière-plan et surveille vos dossiers"
+
+msgid "Notify when finished"
+msgstr "Prévenir à la fin"
+
+msgid "Compress with CompactGUI Linux"
+msgstr "Compresser avec CompactGUI Linux"
+
+msgid "Restart the program to change the language"
+msgstr "Redémarrez le programme pour changer la langue"
+
+msgid "Still running in the background"
+msgstr "Toujours actif en arrière-plan"
+
+msgid "Finishing the current work."
+msgstr "Fin du travail en cours."
+
+msgid "Your watched folders are kept compressed. Use Quit in the menu to stop."
+msgstr "Vos dossiers surveillés restent compressés. Utilisez Quitter dans le menu pour arrêter."
+
+msgid "Compressing"
+msgstr "Compression"
+
+msgid "Not enough free space"
+msgstr "Espace libre insuffisant"
+
+msgid "Uncompressed"
+msgstr "Décompressé"
+
+msgid "{0} freed."
+msgstr "{0} libérés."
+
+msgid "No additional space was freed."
+msgstr "Aucun espace supplémentaire n'a été libéré."
+
+msgid "Version {0} is available"
+msgstr "La version {0} est disponible"
+
+msgid "View"
+msgstr "Voir"
+
+msgid "Makes games, programs and folders smaller with the transparent compression of Btrfs."
+msgstr "Réduit la taille des jeux, programmes et dossiers grâce à la compression transparente de Btrfs."
+
+msgid "Based on the idea of"
+msgstr "D'après l'idée de"
+
+msgid "Game"
+msgstr "Jeu"
+
+msgid "Reports"
+msgstr "Rapports"
+
+msgid "Search by game name or Steam ID"
+msgstr "Rechercher par nom de jeu ou identifiant Steam"
+
+msgid "How much games shrank for people using CompactGUI on Windows. ZSTD on Btrfs usually saves as much as LZX or more."
+msgstr "Réduction des jeux chez les utilisateurs de CompactGUI sous Windows. ZSTD sur Btrfs économise en général autant que LZX, voire plus."
+
+msgid "Results could not be loaded"
+msgstr "Impossible de charger les résultats"
+
+msgid "Check your internet connection and try again."
+msgstr "Vérifiez votre connexion Internet et réessayez."
+
+msgid "Try Again"
+msgstr "Réessayer"
+
+msgid "Analysing…"
+msgstr "Analyse…"
+
+msgid "Waiting"
+msgstr "En attente"
+
+msgid "Finishing…"
+msgstr "Finalisation…"
+
+msgid "Paused"
+msgstr "En pause"
+
+msgid "Cannot be compressed"
+msgstr "Compression impossible"
+
+msgid "{0} saved"
+msgstr "{0} économisés"
+
+msgid "Not compressed"
+msgstr "Non compressé"
+
+msgid "Compress All"
+msgstr "Tout compresser"
+
+msgid "Add Folder"
+msgstr "Ajouter un dossier"
+
+msgid "Folder"
+msgstr "Dossier"
+
+msgid "Make folders smaller"
+msgstr "Réduisez vos dossiers"
+
+msgid "Games and programs keep working exactly as before, they just take up less space. Drop a folder here or choose one."
+msgstr "Les jeux et programmes fonctionnent exactement comme avant, ils prennent simplement moins de place. Déposez un dossier ici ou choisissez-en un."
+
+msgid "Choose Folder"
+msgstr "Choisir un dossier"
+
+msgid "Measuring how well this folder compresses…"
+msgstr "Mesure du potentiel de compression de ce dossier…"
+
+msgid "Open in File Manager"
+msgstr "Ouvrir dans le gestionnaire de fichiers"
+
+msgid "Analyse Again"
+msgstr "Analyser à nouveau"
+
+msgid "Use These Options for All Folders"
+msgstr "Utiliser ces options pour tous les dossiers"
+
+msgid "Move Up"
+msgstr "Monter"
+
+msgid "Move Down"
+msgstr "Descendre"
+
+msgid "Remove from List"
+msgstr "Retirer de la liste"
+
+msgid "More options"
+msgstr "Plus d'options"
+
+msgid "Options applied to all folders"
+msgstr "Options appliquées à tous les dossiers"
+
+msgid "Space used on disk"
+msgstr "Espace utilisé sur le disque"
+
+msgid "on disk"
+msgstr "sur le disque"
+
+msgid "{0} without compression"
+msgstr "{0} sans compression"
+
+msgid "{0} saved ({1})"
+msgstr "{0} économisés ({1})"
+
+msgid "Not compressed yet"
+msgstr "Pas encore compressé"
+
+msgid "{0} is shared with snapshots or copies"
+msgstr "{0} partagés avec des instantanés ou des copies"
+
+msgid "Compressing shared files stores them a second time, so free space shrinks until the snapshots or copies are gone."
+msgstr "Compresser des fichiers partagés les enregistre une seconde fois : l'espace libre diminue jusqu'à la suppression des instantanés ou des copies."
+
+msgid "{0} item cannot be read"
+msgid_plural "{0} items cannot be read"
+msgstr[0] "{0} élément illisible"
+msgstr[1] "{0} éléments illisibles"
+
+msgid "They are left out of the numbers shown here."
+msgstr "Ils ne sont pas comptés dans les chiffres affichés."
+
+msgid "Best fit"
+msgstr "Idéal"
+
+msgid "Needs Linux 6.15 or newer"
+msgstr "Nécessite Linux 6.15 ou plus récent"
+
+msgid "Compressing this folder further would gain next to nothing."
+msgstr "Compresser davantage ce dossier n'apporterait presque rien."
+
+msgid "Options"
+msgstr "Options"
+
+msgid "Videos, music, images and archives from the list in Preferences"
+msgstr "Vidéos, musique, images et archives de la liste des préférences"
+
+msgid "Decided by testing samples of this folder"
+msgstr "Déterminé en testant des échantillons de ce dossier"
+
+msgid "Skipped files"
+msgstr "Fichiers ignorés"
+
+msgid "Btrfs compresses files added later as they are written"
+msgstr "Btrfs compresse les fichiers ajoutés plus tard au moment de leur écriture"
+
+msgid "Compress again in the background after updates"
+msgstr "Recompresser en arrière-plan après les mises à jour"
+
+msgid "Compress"
+msgstr "Compresser"
+
+msgid "Uncompress"
+msgstr "Décompresser"
+
+msgid "Free up some space, or turn off this check in Preferences."
+msgstr "Libérez de l'espace ou désactivez cette vérification dans les préférences."
+
+msgid "Stopped"
+msgstr "Arrêté"
+
+msgid "Files finished so far stay as they are now."
+msgstr "Les fichiers déjà traités restent en l'état."
+
+msgid "The folder uses {0} more space."
+msgstr "Le dossier occupe {0} de plus."
+
+msgid "Compressed"
+msgstr "Compressé"
+
+msgid "Done"
+msgstr "Terminé"
+
+msgid "{0} file was not changed"
+msgid_plural "{0} files were not changed"
+msgstr[0] "{0} fichier n'a pas été modifié"
+msgstr[1] "{0} fichiers n'ont pas été modifiés"
+
+msgid "{0} less"
+msgstr "{0} de moins"
+
+msgid "{0} more"
+msgstr "{0} de plus"
+
+msgid "no change"
+msgstr "aucun changement"
+
+msgid "{0} file, {1}"
+msgid_plural "{0} files, {1}"
+msgstr[0] "{0} fichier, {1}"
+msgstr[1] "{0} fichiers, {1}"
+
+msgid "Uncompressing"
+msgstr "Décompression"
+
+msgid "Compressing with {0}"
+msgstr "Compression avec {0}"
+
+msgid "Waiting for the folders before it"
+msgstr "En attente des dossiers précédents"
+
+msgid "You can keep using the computer, and even the files in this folder."
+msgstr "Vous pouvez continuer à utiliser l'ordinateur, et même les fichiers de ce dossier."
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Resume"
+msgstr "Reprendre"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Estimating time…"
+msgstr "Estimation du temps…"
+
+msgid "Own patterns"
+msgstr "Motifs personnels"
+
+msgid "A file type (.pak), a file or folder name, or a path such as movies/*.bin"
+msgstr "Un type de fichier (.pak), un nom de fichier ou de dossier, ou un chemin comme movies/*.bin"
+
+msgid "Add a pattern"
+msgstr "Ajouter un motif"
+
+msgid "File types in this folder"
+msgstr "Types de fichiers de ce dossier"
+
+msgid "Checked types are skipped."
+msgstr "Les types cochés sont ignorés."
+
+msgid "shrinks by {0}"
+msgstr "réduit de {0}"
+
+msgid "Remove"
+msgstr "Supprimer"
+
+msgid "Search games"
+msgstr "Rechercher des jeux"
+
+msgid "All games"
+msgstr "Tous les jeux"
+
+msgid "Worth compressing"
+msgstr "À compresser"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Size"
+msgstr "Taille"
+
+msgid "Possible savings"
+msgstr "Gain possible"
+
+msgid "Sort by"
+msgstr "Trier par"
+
+msgid "Show"
+msgstr "Afficher"
+
+msgid "Reload"
+msgstr "Actualiser"
+
+msgid "No games match."
+msgstr "Aucun jeu ne correspond."
+
+msgid "Compress Selected"
+msgstr "Compresser la sélection"
+
+msgid "No Steam games found"
+msgstr "Aucun jeu Steam trouvé"
+
+msgid "Games installed with Steam, including the Flatpak and Snap versions, appear here. Add other games as folders."
+msgstr "Les jeux installés avec Steam, y compris ses versions Flatpak et Snap, apparaissent ici. Ajoutez les autres jeux comme dossiers."
+
+msgid "{0} game"
+msgid_plural "{0} games"
+msgstr[0] "{0} jeu"
+msgstr[1] "{0} jeux"
+
+msgid "{0} more possible"
+msgstr "{0} de plus possibles"
+
+msgid "{0} game selected"
+msgid_plural "{0} games selected"
+msgstr[0] "{0} jeu sélectionné"
+msgstr[1] "{0} jeux sélectionnés"
+
+msgid "Select {0}"
+msgstr "Sélectionner {0}"
+
+msgid "{0} on disk"
+msgstr "{0} sur le disque"
+
+msgid "Steam is updating it"
+msgstr "Steam le met à jour"
+
+msgid "Nothing more to gain"
+msgstr "Plus rien à gagner"
+
+msgid "{0} more possible with {1}"
+msgstr "{0} de plus possibles avec {1}"
+
+msgid "In the queue"
+msgstr "Dans la file"
+
+msgid "Check Now"
+msgstr "Vérifier"
+
+msgid "Compress Changes"
+msgstr "Compresser les changements"
+
+msgid "Stop"
+msgstr "Arrêter"
+
+msgid "saved in watched folders"
+msgstr "économisés dans les dossiers surveillés"
+
+msgid "Background Settings"
+msgstr "Réglages d'arrière-plan"
+
+msgid "Nothing is watched yet"
+msgstr "Aucun dossier surveillé"
+
+msgid "Turn on “Watch this folder” before compressing. Game updates then get compressed again while you are away."
+msgstr "Activez « Surveiller ce dossier » avant de compresser. Les mises à jour des jeux seront recompressées en votre absence."
+
+msgid "Working…"
+msgstr "En cours…"
+
+msgid "Drive or folder not available"
+msgstr "Disque ou dossier indisponible"
+
+msgid "{0} file changed since, {1}"
+msgid_plural "{0} files changed since, {1}"
+msgstr[0] "{0} fichier modifié depuis, {1}"
+msgstr[1] "{0} fichiers modifiés depuis, {1}"
+
+msgid "Open"
+msgstr "Ouvrir"
+
+msgid "Stop watching"
+msgstr "Ne plus surveiller"
+
+msgid "Background compression is off."
+msgstr "La compression en arrière-plan est désactivée."
+
+msgid "Runs when you have been away for 5 minutes and pauses when you return."
+msgstr "S'exécute après 5 minutes d'absence et se met en pause à votre retour."
+
+msgid "Next run: {0}"
+msgstr "Prochaine exécution : {0}"
+
+msgid "Next run: {0}, once you are away"
+msgstr "Prochaine exécution : {0}, en votre absence"
+
+msgid "Fastest, smallest savings"
+msgstr "Le plus rapide, gain minimal"
+
+msgid "Fast, good savings"
+msgstr "Rapide, bon gain"
+
+msgid "Balanced, better savings"
+msgstr "Équilibré, meilleur gain"
+
+msgid "Slowest, best savings"
+msgstr "Le plus lent, gain maximal"
+
+msgid "This folder does not exist."
+msgstr "Ce dossier n'existe pas."
+
+msgid "System folders cannot be compressed here."
+msgstr "Les dossiers système ne peuvent pas être compressés ici."
+
+msgid "This folder is not on a Btrfs drive. Transparent compression needs Btrfs; ext4 and NTFS do not offer it."
+msgstr "Ce dossier n'est pas sur un disque Btrfs. La compression transparente nécessite Btrfs ; ext4 et NTFS ne la proposent pas."
+
+msgid "You do not have permission to change this folder."
+msgstr "Vous n'avez pas le droit de modifier ce dossier."
+
+msgid "This folder contains no files."
+msgstr "Ce dossier ne contient aucun fichier."
+
+msgid "{0}%"
+msgstr "{0} %"
+
+msgid "less than a minute left"
+msgstr "moins d'une minute restante"
+
+msgid "about {0} minute left"
+msgid_plural "about {0} minutes left"
+msgstr[0] "environ {0} minute restante"
+msgstr[1] "environ {0} minutes restantes"
+
+msgid "about {0} hour left"
+msgid_plural "about {0} hours left"
+msgstr[0] "environ {0} heure restante"
+msgstr[1] "environ {0} heures restantes"
+
+msgid "Choose a folder"
+msgstr "Choisir un dossier"

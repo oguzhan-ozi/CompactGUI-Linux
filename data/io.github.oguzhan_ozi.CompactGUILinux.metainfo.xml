@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.oguzhan_ozi.CompactGUILinux</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>CompactGUI Linux</name>
+  <summary>Make games and folders smaller with Btrfs compression</summary>
+  <description>
+    <p>Compresses games, programs and folders transparently. Files keep working exactly as before, they just take up less space. Works without administrator rights on Btrfs drives.</p>
+    <ul>
+      <li>Shows the savings of every compression mode before anything is changed</li>
+      <li>Lists installed Steam games with a recommendation for each</li>
+      <li>Keeps watched folders compressed after updates</li>
+      <li>Skips files that do not shrink and files shared with snapshots</li>
+    </ul>
+  </description>
+  <developer id="io.github.oguzhan_ozi"><name>Oğuzhan Arslan</name></developer>
+  <launchable type="desktop-id">io.github.oguzhan_ozi.CompactGUILinux.desktop</launchable>
+  <url type="homepage">https://github.com/oguzhan-ozi/CompactGUI-Linux</url>
+  <url type="bugtracker">https://github.com/oguzhan-ozi/CompactGUI-Linux/issues</url>
+  <screenshots>
+    <screenshot type="default"><image>https://raw.githubusercontent.com/oguzhan-ozi/CompactGUI-Linux/main/docs/screenshot-folder.png</image></screenshot>
+  </screenshots>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="1.0.0" date="2026-12-24"/></releases>
+</component>

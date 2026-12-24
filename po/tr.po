@@ -1,0 +1,593 @@
+# tr translation of CompactGUI Linux
+msgid ""
+msgstr ""
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Folders"
+msgstr "Klasörler"
+
+msgid "Steam Library"
+msgstr "Steam Kütüphanesi"
+
+msgid "Watched"
+msgstr "İzlenenler"
+
+msgid "Community"
+msgstr "Topluluk"
+
+msgid "Preferences"
+msgstr "Tercihler"
+
+msgid "About CompactGUI Linux"
+msgstr "CompactGUI Linux Hakkında"
+
+msgid "Quit"
+msgstr "Çıkış"
+
+msgid "Main menu"
+msgstr "Ana menü"
+
+msgid "General"
+msgstr "Genel"
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "System language"
+msgstr "Sistem dili"
+
+msgid "Check for new versions"
+msgstr "Yeni sürümleri denetle"
+
+msgid "Asks GitHub once at every start"
+msgstr "Her açılışta bir kez GitHub'a sorar"
+
+msgid "Add to the file manager menu"
+msgstr "Dosya yöneticisi menüsüne ekle"
+
+msgid "Right-click entry in GNOME Files (under Scripts), Dolphin, Nemo and Caja"
+msgstr "GNOME Dosyalar (Betikler altında), Dolphin, Nemo ve Caja'da sağ tık girdisi"
+
+msgid "Tabs"
+msgstr "Sekmeler"
+
+msgid "Hide Steam Library"
+msgstr "Steam Kütüphanesini gizle"
+
+msgid "Hide Community"
+msgstr "Topluluğu gizle"
+
+msgid "Compression"
+msgstr "Sıkıştırma"
+
+msgid "Defaults for new folders"
+msgstr "Yeni klasörler için varsayılanlar"
+
+msgid "Skip compressed file types"
+msgstr "Sıkıştırılmış dosya türlerini atla"
+
+msgid "Skip files that do not shrink"
+msgstr "Küçülmeyen dosyaları atla"
+
+msgid "Skip files shared with snapshots or copies"
+msgstr "Anlık görüntüler veya kopyalarla paylaşılan dosyaları atla"
+
+msgid "Compress new files automatically"
+msgstr "Yeni dosyaları otomatik sıkıştır"
+
+msgid "Watch this folder"
+msgstr "Bu klasörü izle"
+
+msgid "Performance and safety"
+msgstr "Performans ve güvenlik"
+
+msgid "Files processed at once"
+msgstr "Aynı anda işlenen dosya"
+
+msgid "0 chooses automatically: 1 on hard disks, up to 4 on SSDs"
+msgstr "0 otomatik seçer: sabit disklerde 1, SSD'lerde en çok 4"
+
+msgid "Work even when space is low"
+msgstr "Yer azken de çalış"
+
+msgid "Btrfs writes the new copy before it frees the old one"
+msgstr "Btrfs eski kopyayı silmeden önce yenisini yazar"
+
+msgid "Compressed file types"
+msgstr "Sıkıştırılmış dosya türleri"
+
+msgid "Skipped in every folder unless you say otherwise there."
+msgstr "Klasörde aksini belirtmedikçe her klasörde atlanır."
+
+msgid "Separate with spaces"
+msgstr "Boşlukla ayırın"
+
+msgid "Restore the original list"
+msgstr "Özgün listeyi geri yükle"
+
+msgid "Background"
+msgstr "Arka plan"
+
+msgid "Watched folders"
+msgstr "İzlenen klasörler"
+
+msgid "Changed files are compressed again with the mode the folder already uses."
+msgstr "Değişen dosyalar, klasörün kullandığı modla yeniden sıkıştırılır."
+
+msgid "Run"
+msgstr "Çalışma zamanı"
+
+msgid "Never"
+msgstr "Hiçbir zaman"
+
+msgid "While I am away"
+msgstr "Ben uzaktayken"
+
+msgid "On a schedule"
+msgstr "Zamanlanmış"
+
+msgid "On a schedule, once I am away"
+msgstr "Zamanlanmış, ben uzaktaysam"
+
+msgid "Every … days"
+msgstr "Kaç günde bir"
+
+msgid "At"
+msgstr "Saat"
+
+msgid "Hour"
+msgstr "Saat"
+
+msgid "Minute"
+msgstr "Dakika"
+
+msgid "Start at login"
+msgstr "Oturum açılışında başlat"
+
+msgid "Runs hidden and watches your folders"
+msgstr "Gizli çalışır ve klasörlerinizi izler"
+
+msgid "Notify when finished"
+msgstr "Bitince bildir"
+
+msgid "Compress with CompactGUI Linux"
+msgstr "CompactGUI Linux ile sıkıştır"
+
+msgid "Restart the program to change the language"
+msgstr "Dili değiştirmek için programı yeniden başlatın"
+
+msgid "Still running in the background"
+msgstr "Arka planda çalışmaya devam ediyor"
+
+msgid "Finishing the current work."
+msgstr "Süren iş tamamlanıyor."
+
+msgid "Your watched folders are kept compressed. Use Quit in the menu to stop."
+msgstr "İzlenen klasörleriniz sıkıştırılmış tutuluyor. Durdurmak için menüden Çıkış'ı kullanın."
+
+msgid "Compressing"
+msgstr "Sıkıştırılıyor"
+
+msgid "Not enough free space"
+msgstr "Yeterli boş alan yok"
+
+msgid "Uncompressed"
+msgstr "Sıkıştırma kaldırıldı"
+
+msgid "{0} freed."
+msgstr "{0} boşaltıldı."
+
+msgid "No additional space was freed."
+msgstr "Ek alan kazanılmadı."
+
+msgid "Version {0} is available"
+msgstr "{0} sürümü yayımlandı"
+
+msgid "View"
+msgstr "Görüntüle"
+
+msgid "Makes games, programs and folders smaller with the transparent compression of Btrfs."
+msgstr "Btrfs'in saydam sıkıştırmasıyla oyunları, programları ve klasörleri küçültür."
+
+msgid "Based on the idea of"
+msgstr "Esinlenilen proje"
+
+msgid "Game"
+msgstr "Oyun"
+
+msgid "Reports"
+msgstr "Bildirim"
+
+msgid "Search by game name or Steam ID"
+msgstr "Oyun adı veya Steam kimliğiyle ara"
+
+msgid "How much games shrank for people using CompactGUI on Windows. ZSTD on Btrfs usually saves as much as LZX or more."
+msgstr "Windows'ta CompactGUI kullananların oyunları ne kadar küçüldü. Btrfs'teki ZSTD genellikle LZX kadar veya daha fazla kazandırır."
+
+msgid "Results could not be loaded"
+msgstr "Sonuçlar yüklenemedi"
+
+msgid "Check your internet connection and try again."
+msgstr "İnternet bağlantınızı denetleyip yeniden deneyin."
+
+msgid "Try Again"
+msgstr "Yeniden Dene"
+
+msgid "Analysing…"
+msgstr "Analiz ediliyor…"
+
+msgid "Waiting"
+msgstr "Bekliyor"
+
+msgid "Finishing…"
+msgstr "Tamamlanıyor…"
+
+msgid "Paused"
+msgstr "Duraklatıldı"
+
+msgid "Cannot be compressed"
+msgstr "Sıkıştırılamaz"
+
+msgid "{0} saved"
+msgstr "{0} kazanıldı"
+
+msgid "Not compressed"
+msgstr "Sıkıştırılmamış"
+
+msgid "Compress All"
+msgstr "Tümünü Sıkıştır"
+
+msgid "Add Folder"
+msgstr "Klasör Ekle"
+
+msgid "Folder"
+msgstr "Klasör"
+
+msgid "Make folders smaller"
+msgstr "Klasörleri küçültün"
+
+msgid "Games and programs keep working exactly as before, they just take up less space. Drop a folder here or choose one."
+msgstr "Oyunlar ve programlar eskisi gibi çalışır, yalnızca daha az yer kaplar. Buraya bir klasör bırakın veya seçin."
+
+msgid "Choose Folder"
+msgstr "Klasör Seç"
+
+msgid "Measuring how well this folder compresses…"
+msgstr "Bu klasörün ne kadar sıkıştığı ölçülüyor…"
+
+msgid "Open in File Manager"
+msgstr "Dosya Yöneticisinde Aç"
+
+msgid "Analyse Again"
+msgstr "Yeniden Analiz Et"
+
+msgid "Use These Options for All Folders"
+msgstr "Bu Seçenekleri Tüm Klasörlere Uygula"
+
+msgid "Move Up"
+msgstr "Yukarı Taşı"
+
+msgid "Move Down"
+msgstr "Aşağı Taşı"
+
+msgid "Remove from List"
+msgstr "Listeden Kaldır"
+
+msgid "More options"
+msgstr "Diğer seçenekler"
+
+msgid "Options applied to all folders"
+msgstr "Seçenekler tüm klasörlere uygulandı"
+
+msgid "Space used on disk"
+msgstr "Diskte kullanılan alan"
+
+msgid "on disk"
+msgstr "diskte"
+
+msgid "{0} without compression"
+msgstr "Sıkıştırmasız {0}"
+
+msgid "{0} saved ({1})"
+msgstr "{0} kazanıldı ({1})"
+
+msgid "Not compressed yet"
+msgstr "Henüz sıkıştırılmadı"
+
+msgid "{0} is shared with snapshots or copies"
+msgstr "{0} anlık görüntüler veya kopyalarla paylaşılıyor"
+
+msgid "Compressing shared files stores them a second time, so free space shrinks until the snapshots or copies are gone."
+msgstr "Paylaşılan dosyaları sıkıştırmak onları ikinci kez saklar. Anlık görüntüler veya kopyalar silinene kadar boş alan azalır."
+
+msgid "{0} item cannot be read"
+msgid_plural "{0} items cannot be read"
+msgstr[0] "{0} öge okunamıyor"
+msgstr[1] "{0} öge okunamıyor"
+
+msgid "They are left out of the numbers shown here."
+msgstr "Buradaki sayılara dahil edilmediler."
+
+msgid "Best fit"
+msgstr "En uygun"
+
+msgid "Needs Linux 6.15 or newer"
+msgstr "Linux 6.15 veya üstü gerekir"
+
+msgid "Compressing this folder further would gain next to nothing."
+msgstr "Bu klasörü daha fazla sıkıştırmak neredeyse hiç kazandırmaz."
+
+msgid "Options"
+msgstr "Seçenekler"
+
+msgid "Videos, music, images and archives from the list in Preferences"
+msgstr "Tercihler'deki listede bulunan video, müzik, resim ve arşivler"
+
+msgid "Decided by testing samples of this folder"
+msgstr "Bu klasörden alınan örnekler denenerek belirlenir"
+
+msgid "Skipped files"
+msgstr "Atlanan dosyalar"
+
+msgid "Btrfs compresses files added later as they are written"
+msgstr "Btrfs sonradan eklenen dosyaları yazılırken sıkıştırır"
+
+msgid "Compress again in the background after updates"
+msgstr "Güncellemelerden sonra arka planda yeniden sıkıştır"
+
+msgid "Compress"
+msgstr "Sıkıştır"
+
+msgid "Uncompress"
+msgstr "Sıkıştırmayı Kaldır"
+
+msgid "Free up some space, or turn off this check in Preferences."
+msgstr "Biraz yer açın veya bu denetimi Tercihler'den kapatın."
+
+msgid "Stopped"
+msgstr "Durduruldu"
+
+msgid "Files finished so far stay as they are now."
+msgstr "Şimdiye kadar biten dosyalar olduğu gibi kalır."
+
+msgid "The folder uses {0} more space."
+msgstr "Klasör {0} daha fazla yer kaplıyor."
+
+msgid "Compressed"
+msgstr "Sıkıştırıldı"
+
+msgid "Done"
+msgstr "Bitti"
+
+msgid "{0} file was not changed"
+msgid_plural "{0} files were not changed"
+msgstr[0] "{0} dosya değiştirilmedi"
+msgstr[1] "{0} dosya değiştirilmedi"
+
+msgid "{0} less"
+msgstr "{0} daha az"
+
+msgid "{0} more"
+msgstr "{0} daha fazla"
+
+msgid "no change"
+msgstr "değişmez"
+
+msgid "{0} file, {1}"
+msgid_plural "{0} files, {1}"
+msgstr[0] "{0} dosya, {1}"
+msgstr[1] "{0} dosya, {1}"
+
+msgid "Uncompressing"
+msgstr "Sıkıştırma kaldırılıyor"
+
+msgid "Compressing with {0}"
+msgstr "{0} ile sıkıştırılıyor"
+
+msgid "Waiting for the folders before it"
+msgstr "Önündeki klasörler bekleniyor"
+
+msgid "You can keep using the computer, and even the files in this folder."
+msgstr "Bilgisayarı, hatta bu klasördeki dosyaları kullanmaya devam edebilirsiniz."
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Resume"
+msgstr "Sürdür"
+
+msgid "Pause"
+msgstr "Duraklat"
+
+msgid "Estimating time…"
+msgstr "Süre hesaplanıyor…"
+
+msgid "Own patterns"
+msgstr "Kendi desenleriniz"
+
+msgid "A file type (.pak), a file or folder name, or a path such as movies/*.bin"
+msgstr "Bir dosya türü (.pak), dosya veya klasör adı ya da movies/*.bin gibi bir yol"
+
+msgid "Add a pattern"
+msgstr "Desen ekle"
+
+msgid "File types in this folder"
+msgstr "Bu klasördeki dosya türleri"
+
+msgid "Checked types are skipped."
+msgstr "İşaretli türler atlanır."
+
+msgid "shrinks by {0}"
+msgstr "{0} küçülür"
+
+msgid "Remove"
+msgstr "Kaldır"
+
+msgid "Search games"
+msgstr "Oyun ara"
+
+msgid "All games"
+msgstr "Tüm oyunlar"
+
+msgid "Worth compressing"
+msgstr "Sıkıştırmaya değer"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Size"
+msgstr "Boyut"
+
+msgid "Possible savings"
+msgstr "Olası kazanç"
+
+msgid "Sort by"
+msgstr "Sıralama ölçütü"
+
+msgid "Show"
+msgstr "Göster"
+
+msgid "Reload"
+msgstr "Yenile"
+
+msgid "No games match."
+msgstr "Eşleşen oyun yok."
+
+msgid "Compress Selected"
+msgstr "Seçilenleri Sıkıştır"
+
+msgid "No Steam games found"
+msgstr "Steam oyunu bulunamadı"
+
+msgid "Games installed with Steam, including the Flatpak and Snap versions, appear here. Add other games as folders."
+msgstr "Flatpak ve Snap sürümleri dahil Steam ile kurulan oyunlar burada görünür. Diğer oyunları klasör olarak ekleyin."
+
+msgid "{0} game"
+msgid_plural "{0} games"
+msgstr[0] "{0} oyun"
+msgstr[1] "{0} oyun"
+
+msgid "{0} more possible"
+msgstr "{0} daha kazanılabilir"
+
+msgid "{0} game selected"
+msgid_plural "{0} games selected"
+msgstr[0] "{0} oyun seçildi"
+msgstr[1] "{0} oyun seçildi"
+
+msgid "Select {0}"
+msgstr "{0} öğesini seç"
+
+msgid "{0} on disk"
+msgstr "Diskte {0}"
+
+msgid "Steam is updating it"
+msgstr "Steam güncelliyor"
+
+msgid "Nothing more to gain"
+msgstr "Kazanılacak bir şey kalmadı"
+
+msgid "{0} more possible with {1}"
+msgstr "{1} ile {0} daha kazanılabilir"
+
+msgid "In the queue"
+msgstr "Kuyrukta"
+
+msgid "Check Now"
+msgstr "Şimdi Denetle"
+
+msgid "Compress Changes"
+msgstr "Değişiklikleri Sıkıştır"
+
+msgid "Stop"
+msgstr "Durdur"
+
+msgid "saved in watched folders"
+msgstr "izlenen klasörlerde kazanıldı"
+
+msgid "Background Settings"
+msgstr "Arka Plan Ayarları"
+
+msgid "Nothing is watched yet"
+msgstr "Henüz izlenen klasör yok"
+
+msgid "Turn on “Watch this folder” before compressing. Game updates then get compressed again while you are away."
+msgstr "Sıkıştırmadan önce “Bu klasörü izle” seçeneğini açın. Oyun güncellemeleri siz uzaktayken yeniden sıkıştırılır."
+
+msgid "Working…"
+msgstr "Çalışıyor…"
+
+msgid "Drive or folder not available"
+msgstr "Sürücü veya klasör kullanılamıyor"
+
+msgid "{0} file changed since, {1}"
+msgid_plural "{0} files changed since, {1}"
+msgstr[0] "O zamandan beri {0} dosya değişti, {1}"
+msgstr[1] "O zamandan beri {0} dosya değişti, {1}"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Stop watching"
+msgstr "İzlemeyi bırak"
+
+msgid "Background compression is off."
+msgstr "Arka planda sıkıştırma kapalı."
+
+msgid "Runs when you have been away for 5 minutes and pauses when you return."
+msgstr "5 dakika uzakta kaldığınızda çalışır, döndüğünüzde duraklar."
+
+msgid "Next run: {0}"
+msgstr "Sonraki çalışma: {0}"
+
+msgid "Next run: {0}, once you are away"
+msgstr "Sonraki çalışma: {0}, siz uzaktayken"
+
+msgid "Fastest, smallest savings"
+msgstr "En hızlı, en az kazanç"
+
+msgid "Fast, good savings"
+msgstr "Hızlı, iyi kazanç"
+
+msgid "Balanced, better savings"
+msgstr "Dengeli, daha iyi kazanç"
+
+msgid "Slowest, best savings"
+msgstr "En yavaş, en çok kazanç"
+
+msgid "This folder does not exist."
+msgstr "Bu klasör yok."
+
+msgid "System folders cannot be compressed here."
+msgstr "Sistem klasörleri burada sıkıştırılamaz."
+
+msgid "This folder is not on a Btrfs drive. Transparent compression needs Btrfs; ext4 and NTFS do not offer it."
+msgstr "Bu klasör Btrfs sürücüsünde değil. Saydam sıkıştırma Btrfs gerektirir; ext4 ve NTFS bunu sunmaz."
+
+msgid "You do not have permission to change this folder."
+msgstr "Bu klasörü değiştirme izniniz yok."
+
+msgid "This folder contains no files."
+msgstr "Bu klasörde dosya yok."
+
+msgid "{0}%"
+msgstr "%{0}"
+
+msgid "less than a minute left"
+msgstr "bir dakikadan az kaldı"
+
+msgid "about {0} minute left"
+msgid_plural "about {0} minutes left"
+msgstr[0] "yaklaşık {0} dakika kaldı"
+msgstr[1] "yaklaşık {0} dakika kaldı"
+
+msgid "about {0} hour left"
+msgid_plural "about {0} hours left"
+msgstr[0] "yaklaşık {0} saat kaldı"
+msgstr[1] "yaklaşık {0} saat kaldı"
+
+msgid "Choose a folder"
+msgstr "Klasör seçin"
