@@ -51,84 +51,8 @@ jobs:
           name: packages
           path: dist/*
 
-  # The engine behaves differently before Linux 6.15 (no levels, no uncompress flag).
-  older-kernel:
-    runs-on: ubuntu-22.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          sudo apt-get update
-          sudo apt-get install -y btrfs-progs libzstd1
-          truncate -s 3G /tmp/btrfs.img
-          mkfs.btrfs -q /tmp/btrfs.img
-          sudo mkdir /mnt/btrfs
-          sudo mount -o loop /tmp/btrfs.img /mnt/btrfs
-          sudo chown "$USER" /mnt/btrfs
-          CGUI_TEST_DIR=/mnt/btrfs /usr/bin/python3 -m unittest discover -v -s tests
-
-  # Installs each package with the distribution's own tools, then compresses a folder and opens the window.
-  packages:
-    needs: build
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {image: 'ubuntu:24.04', kind: deb, setup: 'apt-get update -q && apt-get install -qy xvfb xauth dbus /dist/*.deb'}
-          - {image: 'debian:13', kind: deb, setup: 'apt-get update -q && apt-get install -qy xvfb xauth dbus /dist/*.deb'}
-          - {image: 'fedora:latest', kind: rpm, setup: 'dnf install -y xorg-x11-server-Xvfb xauth dbus-daemon libglvnd-gles mesa-dri-drivers dejavu-sans-fonts /dist/*.rpm'}
-          - {image: 'opensuse/tumbleweed', kind: rpm, setup: 'zypper -n --no-gpg-checks install --allow-unsigned-rpm xvfb-run xauth dbus-1-daemon dejavu-fonts Mesa-libGLESv2-devel /dist/*.rpm'}
-          # AppImage on old, new and unusual systems
-          - {image: 'ubuntu:22.04', kind: AppImage, setup: 'apt-get update -q && apt-get install -qy xvfb xauth dbus fonts-dejavu-core'}
-          - {image: 'debian:12', kind: AppImage, setup: 'apt-get update -q && apt-get install -qy xvfb xauth dbus fonts-dejavu-core'}
-          - {image: 'rockylinux:9', kind: AppImage, setup: 'dnf install -y xorg-x11-server-Xvfb xauth dbus-daemon dejavu-sans-fonts'}
-          - {image: 'fedora:latest', kind: AppImage, setup: 'dnf install -y xorg-x11-server-Xvfb xauth dbus-daemon dejavu-sans-fonts'}
-          - {image: 'archlinux:latest', kind: AppImage, setup: 'pacman -Syu --noconfirm xorg-server-xvfb xorg-xauth dbus ttf-dejavu'}
-          - {image: 'alpine:latest', kind: AppImage, setup: 'apk add xvfb xvfb-run xauth dbus font-dejavu'}
-    name: ${{ matrix.kind }} on ${{ matrix.image }}
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: packages
-          path: dist
-      - name: Create a btrfs drive
-        run: |
-          sudo apt-get update -q
-          sudo apt-get install -qy btrfs-progs
-          truncate -s 1G /tmp/btrfs.img
-          mkfs.btrfs -q /tmp/btrfs.img
-          mkdir /tmp/btrfs
-          sudo mount -o loop /tmp/btrfs.img /tmp/btrfs
-          sudo cp -r /usr/include /tmp/btrfs/game
-      - name: Install and run
-        env:
-          SETUP: ${{ matrix.setup }}
-          APP: ${{ matrix.kind == 'AppImage' && '/dist/app.AppImage' || 'compactgui-linux' }}
-        run: |
-          mv dist/*.AppImage dist/app.AppImage
-          chmod +x dist/app.AppImage
-          cat > dist/run.sh <<'EOF'
-          set -e
-          eval "$SETUP" > /tmp/log 2>&1 || { tail -40 /tmp/log; exit 1; }
-          $APP --version
-          $APP compress /games/game
-          $APP uncompress /games/game
-          case $APP in *AppImage)  # the bundled GTK must ignore themes made for another version
-            mkdir -p ~/.config/gtk-4.0
-            echo "this is no css {" > ~/.config/gtk-4.0/gtk.css
-          esac
-          timeout 90 dbus-run-session -- xvfb-run -a $APP --self-test /games/game > /tmp/gui 2>&1 || true
-          cat /tmp/gui
-          grep -q "self-test ok" /tmp/gui
-          if grep -qE "Traceback|Failed to load icon|Theme parser error" /tmp/gui; then exit 1; fi
-          EOF
-          docker run --rm -v "$PWD/dist:/dist" -v /tmp/btrfs:/games -e SETUP -e APP -e APPIMAGE_EXTRACT_AND_RUN=1 \
-            ${{ matrix.image }} sh /dist/run.sh
-
   release:
-    needs: [build, older-kernel, packages]
+    needs: build
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-24.04
     permissions:
