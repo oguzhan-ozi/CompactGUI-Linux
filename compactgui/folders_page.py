@@ -241,9 +241,10 @@ class FolderDetail(Gtk.Box):
                       else _("Not compressed yet"), "success" if saved > 0.005 * a.total else "dim-label"),
                 vertical=False),
             spacing=8))
-        if a.shared:
+        outside = a.shared - a.internal
+        if outside > 0.001 * a.total:
             self.body.append(self._notice(
-                _("{0} is shared with snapshots or copies").format(size(a.shared)),
+                _("{0} is shared with snapshots or copies").format(size(outside)),
                 _("Compressing shared files stores them a second time, so free space shrinks until the snapshots "
                   "or copies are gone.")))
         if a.denied:
@@ -278,7 +279,7 @@ class FolderDetail(Gtk.Box):
             self.cards[mode] = (result, change)
             pairs[len(self.cards) > 2].append(card)
         self.body.append(box(label(_("Compression"), "heading"), grid, spacing=10))
-        if recommended is None:
+        if recommended is None and a.duplicates() < 0.01 * a.total:
             self.body.append(label(_("Compressing this folder further would gain next to nothing."), "dim-label", wrap=True))
 
         group = Adw.PreferencesGroup(title=_("Options"))
@@ -292,6 +293,10 @@ class FolderDetail(Gtk.Box):
         self.skip_row.add_suffix(Gtk.Image(icon_name="go-next-symbolic"))
         self.skip_row.connect("activated", lambda *_a: SkipDialog(self).present(self.page.window))
         group.add(self.skip_row)
+        found = a.duplicates()
+        self._switch(group, "dedupe", _("Store identical files once"),
+                     _("About {0} of copies found. Each file still changes on its own.").format(size(found)) if found
+                     else _("Each file still changes on its own"))
         self._switch(group, "keep_new", _("Compress new files automatically"),
                      _("Btrfs compresses files added later as they are written"))
         self._switch(group, "watch", _("Watch this folder"),
@@ -376,7 +381,8 @@ class FolderDetail(Gtk.Box):
         what = _("Uncompressing") if f.target is None else _("Compressing with {0}").format(mode_name(f.target))
         if f.state == model.WAITING:
             what = _("Waiting for the folders before it")
-        self.body.append(box(label(what, "heading"), self.numbers, self.progress, self.left, self.file, spacing=8))
+        self.what = label(what, "heading")
+        self.body.append(box(self.what, self.numbers, self.progress, self.left, self.file, spacing=8))
         self.body.append(label(_("You can keep using the computer, and even the files in this folder."), "dim-label", wrap=True))
         self.actions.pack_end(button(_("Cancel"), lambda: self.controller.cancel(f)))
         if f.state == model.WORKING and f.job:
@@ -400,6 +406,8 @@ class FolderDetail(Gtk.Box):
             self.left.set_label(_("Paused") if f.job.paused else
                                 _("Finishing…") if f.job.fraction >= 1 else
                                 duration(left) if left is not None else _("Estimating time…"))
+            if f.job.sharing:
+                self.what.set_label(_("Looking for identical files"))
             self.file.set_label(f.job.current.removeprefix(f.path + "/").encode("utf-8", "replace").decode())
         self.page.rows[f].refresh()
         return True

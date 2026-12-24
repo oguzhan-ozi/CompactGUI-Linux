@@ -22,5 +22,5 @@
     <screenshot type="default"><image>https://raw.githubusercontent.com/oguzhan-ozi/CompactGUI-Linux/main/docs/screenshot-folder.png</image></screenshot>
   </screenshots>
   <content_rating type="oars-1.1"/>
-  <releases><release version="1.0.1" date="2026-12-24"/><release version="1.0.0" date="2026-12-24"/></releases>
+  <releases><release version="1.1.0" date="2026-12-24"/><release version="1.0.1" date="2026-12-24"/><release version="1.0.0" date="2026-12-24"/></releases>
 </component>

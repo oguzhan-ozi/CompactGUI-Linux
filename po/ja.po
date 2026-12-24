@@ -580,3 +580,15 @@ msgstr[0] "残り約 {0} 時間"
 
 msgid "Choose a folder"
 msgstr "フォルダーを選択"
+
+msgid "Store identical files once"
+msgstr "同一のファイルを 1 つだけ保存"
+
+msgid "About {0} of copies found. Each file still changes on its own."
+msgstr "約 {0} のコピーが見つかりました。各ファイルは引き続き個別に変更できます。"
+
+msgid "Each file still changes on its own"
+msgstr "各ファイルは引き続き個別に変更できます"
+
+msgid "Looking for identical files"
+msgstr "同一のファイルを検索中"

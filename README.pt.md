@@ -21,6 +21,7 @@ Aplicativo nativo GTK4 / libadwaita que reduz jogos, programas e pastas com a co
 - **Biblioteca Steam** (nativa, Flatpak e Snap) com a economia possível de cada jogo
 - **Pastas monitoradas:** as atualizações são comprimidas de novo na sua ausência ou em horário programado
 - **Arquivos compartilhados com snapshots** são detectados e ignorados, pois comprimi-los ocuparia mais espaço
+- **Arquivos idênticos armazenados uma só vez**, após comparação byte a byte pelo kernel
 - **9 idiomas de interface** e pacotes `.deb`, `.rpm` e `AppImage`
 
 ## Instalação
@@ -30,26 +31,26 @@ Baixe os pacotes na página [Releases](https://github.com/oguzhan-ozi/CompactGUI
 **Debian 13+ / Ubuntu 24.04+ / Mint 22+**
 
 ```bash
-sudo apt install ./compactgui-linux_1.0.1_all.deb
+sudo apt install ./compactgui-linux_1.1.0_all.deb
 ```
 
 **Fedora**
 
 ```bash
-sudo dnf install ./compactgui-linux-1.0.1-1.noarch.rpm
+sudo dnf install ./compactgui-linux-1.1.0-1.noarch.rpm
 ```
 
 **openSUSE**
 
 ```bash
-sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.0.1-1.noarch.rpm
+sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.1.0-1.noarch.rpm
 ```
 
 **AppImage** (x86_64)
 
 ```bash
-chmod +x CompactGUI-Linux-1.0.1-x86_64.AppImage
-./CompactGUI-Linux-1.0.1-x86_64.AppImage
+chmod +x CompactGUI-Linux-1.1.0-x86_64.AppImage
+./CompactGUI-Linux-1.1.0-x86_64.AppImage
 ```
 
 **A partir do código-fonte**

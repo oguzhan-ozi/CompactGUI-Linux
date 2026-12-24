@@ -21,6 +21,8 @@ Oyunları, programları ve klasörleri Btrfs'in saydam sıkıştırmasıyla kü�
 - **Steam Kütüphanesi:** Yerel, Flatpak ve Snap Steam oyunlarını bulur, her birinin ne kadar kazandıracağını gösterir ve tek tıkla sıkıştırır.
 - **İzlenen klasörler:** Oyun güncellemelerini siz uzaktayken veya belirlediğiniz saatte yeniden sıkıştırır. Yeni dosyalar yazılırken de sıkıştırılabilir.
 - **Anlık görüntüleri tanır:** Anlık görüntü veya reflink kopyalarıyla paylaşılan dosyaları sıkıştırmak *daha fazla* yer kaplar; bu dosyalar bulunur ve atlanır.
+- **Aynı dosyalar bir kez saklanır:** Klasördeki kopyalar diskte tek yer kaplar. Çekirdek önce bayt bayt karşılaştırır, dosyalar yine birbirinden bağımsız değişir.
+- **Salt okunur dosyalar da:** Oyunların ve Wine'ın yazmaya karşı koruduğu dosyalar sıkıştırılır, korumaları aynı kalır.
 - **Akıllı atlama:** Video, müzik ve arşivleri, ayrıca denemede küçülmeyen dosya türlerini atlar. Klasör bazında kendi tür, ad ve yollarınızı ekleyebilirsiniz.
 - **İlerlemeli kuyruk:** Duraklatma, sürdürme, iptal, kalan süre, işlenen dosya ve değiştirilemeyen dosyaların listesi.
 - **Topluluk sonuçları:** Windows'taki CompactGUI kullanıcılarının bildirdiği 15.000'den fazla oyun için aranabilir tablo.
@@ -45,26 +47,26 @@ Paketleri [Releases](https://github.com/oguzhan-ozi/CompactGUI-Linux/releases/la
 **Debian 13+ / Ubuntu 24.04+ / Mint 22+**
 
 ```bash
-sudo apt install ./compactgui-linux_1.0.1_all.deb
+sudo apt install ./compactgui-linux_1.1.0_all.deb
 ```
 
 **Fedora**
 
 ```bash
-sudo dnf install ./compactgui-linux-1.0.1-1.noarch.rpm
+sudo dnf install ./compactgui-linux-1.1.0-1.noarch.rpm
 ```
 
 **openSUSE**
 
 ```bash
-sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.0.1-1.noarch.rpm
+sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.1.0-1.noarch.rpm
 ```
 
 **AppImage** (x86_64)
 
 ```bash
-chmod +x CompactGUI-Linux-1.0.1-x86_64.AppImage
-./CompactGUI-Linux-1.0.1-x86_64.AppImage
+chmod +x CompactGUI-Linux-1.1.0-x86_64.AppImage
+./CompactGUI-Linux-1.1.0-x86_64.AppImage
 ```
 
 **Kaynaktan çalıştırma**

@@ -580,3 +580,15 @@ msgstr[0] "大约剩余 {0} 小时"
 
 msgid "Choose a folder"
 msgstr "选择文件夹"
+
+msgid "Store identical files once"
+msgstr "相同的文件只存储一份"
+
+msgid "About {0} of copies found. Each file still changes on its own."
+msgstr "发现约 {0} 的副本。各文件仍可单独更改。"
+
+msgid "Each file still changes on its own"
+msgstr "各文件仍可单独更改"
+
+msgid "Looking for identical files"
+msgstr "正在查找相同的文件"

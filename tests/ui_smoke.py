@@ -118,6 +118,8 @@ def main():
     shot(win, "error")
     c.remove(folder)
 
+    with open(common + "0 A.D./data/level0.pak", "rb") as f, open(common + "0 A.D./copy.pak", "wb") as g:
+        g.write(f.read())
     win.show_page("steam")
     settle()
     wait(lambda: all(r.ready for r in win.steam.rows))
@@ -145,6 +147,7 @@ def main():
     assert not folder.report.failures and folder.analysis.disk() < before, (folder.report, before, folder.analysis.disk())
     promised = folder.estimate("zstd:9")
     assert abs(folder.analysis.disk() - promised) < 0.03 * folder.analysis.total, (folder.analysis.disk(), promised)
+    assert folder.analysis.internal > 0  # the copy shares its storage now
     shot(win, "result")
 
     from compactgui.folders_page import SkipDialog

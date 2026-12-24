@@ -163,7 +163,7 @@ class GameRow(Adw.ActionRow):
             self.total = result.total
             self.saved = result.total - result.disk()
             self.mode = None if self.game.busy else result.recommended()
-            self.gain = result.disk() - result.disk(self.mode) if self.mode else 0
+            self.gain = result.disk() - result.disk(self.mode, dedupe=self.page.controller.store["dedupe"]) if self.mode else 0
             text = _("{0} on disk").format(size(self.total - self.saved))
             if self.saved > 0.02 * self.total:
                 text += " · " + _("{0} saved ({1})").format(size(self.saved), percent(self.saved / self.total))

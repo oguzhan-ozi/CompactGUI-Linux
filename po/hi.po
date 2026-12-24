@@ -588,3 +588,15 @@ msgstr[1] "लगभग {0} घंटे बाकी"
 
 msgid "Choose a folder"
 msgstr "एक फ़ोल्डर चुनें"
+
+msgid "Store identical files once"
+msgstr "एक जैसी फ़ाइलें एक ही बार रखें"
+
+msgid "About {0} of copies found. Each file still changes on its own."
+msgstr "लगभग {0} की कॉपियाँ मिलीं। हर फ़ाइल अब भी अलग से बदलती है।"
+
+msgid "Each file still changes on its own"
+msgstr "हर फ़ाइल अब भी अलग से बदलती है"
+
+msgid "Looking for identical files"
+msgstr "एक जैसी फ़ाइलें खोजी जा रही हैं"

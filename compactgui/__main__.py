@@ -22,6 +22,7 @@ def cli(argv):
     parser.add_argument("--skip", nargs="*", default=list(engine.GLOBAL_SKIP), metavar="PATTERN",
                         help="replace the default list of skipped file types")
     parser.add_argument("--include-shared", action="store_true", help="also process files shared with snapshots or copies")
+    parser.add_argument("--dedupe", action="store_true", help="store identical files of the folder only once")
     parser.add_argument("--keep-new", action="store_true", help="let btrfs compress files added later")
     args = parser.parse_args(argv)
     try:
@@ -30,6 +31,8 @@ def cli(argv):
         if args.command == "analyse":
             if before.shared:
                 print(f"  shared with snapshots or copies: {_mb(before.shared)}")
+            if before.duplicates():
+                print(f"  probably identical files: {_mb(before.duplicates())}")
             for mode in before.usable_modes():
                 print(f"  {engine.MODE_NAMES[mode]:<8} about {_mb(before.disk(mode))}")
             return 0
@@ -37,7 +40,7 @@ def cli(argv):
         if mode and mode not in before.usable_modes():
             parser.error(f"this kernel supports only: {', '.join(before.usable_modes())}")
         job = engine.Job(before, mode, engine.SkipMatcher(before.folder, args.skip), not args.include_shared,
-                         threads=args.threads, keep_new=args.keep_new or None)
+                         threads=args.threads, keep_new=args.keep_new or None, dedupe=args.dedupe)
         if not job.has_space():
             print("Not enough free space.", file=sys.stderr)
             return 1

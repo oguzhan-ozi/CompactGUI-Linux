@@ -21,6 +21,8 @@ Native GTK4 / libadwaita app that makes games, programs and folders smaller with
 - **Steam Library:** finds games of native, Flatpak and Snap Steam, shows what each one can save and compresses them with one click.
 - **Watched folders:** compresses game updates again while you are away or on a schedule. New files can also be compressed as they are written.
 - **Snapshot aware:** compressing files shared with snapshots or reflink copies would use *more* space, so they are detected and skipped.
+- **Identical files stored once:** copies inside a folder share one place on the drive. The kernel compares them byte by byte first, and each file still changes on its own.
+- **Read-only files too:** files that games and Wine keep write-protected are compressed and stay protected.
 - **Smart skipping:** leaves out videos, music and archives, and any file type that does not shrink in tests. Add your own types, names and paths per folder.
 - **Queue with progress:** pause, resume, cancel, time left, current file and a list of files that could not be changed.
 - **Community results:** searchable table of more than 15,000 games reported by CompactGUI users on Windows.
@@ -45,26 +47,26 @@ Download the packages from the [Releases](https://github.com/oguzhan-ozi/Compact
 **Debian 13+ / Ubuntu 24.04+ / Mint 22+**
 
 ```bash
-sudo apt install ./compactgui-linux_1.0.1_all.deb
+sudo apt install ./compactgui-linux_1.1.0_all.deb
 ```
 
 **Fedora**
 
 ```bash
-sudo dnf install ./compactgui-linux-1.0.1-1.noarch.rpm
+sudo dnf install ./compactgui-linux-1.1.0-1.noarch.rpm
 ```
 
 **openSUSE**
 
 ```bash
-sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.0.1-1.noarch.rpm
+sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.1.0-1.noarch.rpm
 ```
 
 **AppImage** (x86_64)
 
 ```bash
-chmod +x CompactGUI-Linux-1.0.1-x86_64.AppImage
-./CompactGUI-Linux-1.0.1-x86_64.AppImage
+chmod +x CompactGUI-Linux-1.1.0-x86_64.AppImage
+./CompactGUI-Linux-1.1.0-x86_64.AppImage
 ```
 
 **Build from source**

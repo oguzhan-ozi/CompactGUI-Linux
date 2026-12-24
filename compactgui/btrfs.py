@@ -16,6 +16,7 @@ SECTOR = 4096
 _FS_INFO = 0x8400941F
 _SYNC = 0x9408
 _DEFRAG_RANGE = 0x40309410
+_DEDUPE_RANGE = 0xC0189436
 _FIEMAP = 0xC020660B
 _GETFLAGS = 0x80086601
 _SETFLAGS = 0x40086602
@@ -64,8 +65,12 @@ def is_nocow(fd):
 
 
 def extents(fd, start=0, end=2**64 - 1):
-    """(compressed bytes, shared bytes) of a file or a part of it, both in uncompressed terms."""
+    """(compressed bytes, shared bytes, shared places) of a file or a part of it.
+
+    Bytes are in uncompressed terms; places are (position on disk, length) of the shared extents.
+    """
     encoded = shared = 0
+    places = []
     count = 512
     while True:
         buf = bytearray(struct.pack("=QQIIII", start, end - start, _FIEMAP_SYNC, 0, count, 0) + bytes(56 * count))
@@ -73,18 +78,19 @@ def extents(fd, start=0, end=2**64 - 1):
         mapped = struct.unpack_from("=I", buf, 20)[0]
         if not mapped:
             break
-        for logical, length, flags in struct.iter_unpack("=Q8xQ16xI12x", memoryview(buf)[32:32 + 56 * mapped]):
+        for logical, physical, length, flags in struct.iter_unpack("=QQQ16xI12x", memoryview(buf)[32:32 + 56 * mapped]):
             inside = min(logical + length, end) - max(logical, start)  # extents may reach beyond the part
             if flags & _EXTENT_ENCODED and not flags & _EXTENT_INLINE:
                 encoded += inside
             if flags & _EXTENT_SHARED:
                 shared += inside
+                places.append((physical, length))
         if flags & _EXTENT_LAST:
             break
         start = logical + length
         if start >= end:
             break
-    return encoded, shared
+    return encoded, shared, places
 
 
 def _defrag(fd, start, length, flags, compress):
@@ -136,6 +142,25 @@ def rewrite_uncompressed(path, step):
             os.utime(fd, ns=(st.st_atime_ns, st.st_mtime_ns))
     finally:
         os.close(fd)
+
+
+def dedupe(source, target, length, step):
+    """Let two open files share their storage. The kernel locks and compares them byte by byte itself.
+
+    Returns False if they differ or `step()` asks to stop.
+    """
+    offset = 0
+    while offset < length:
+        count = min(16 << 20, length - offset)
+        buf = bytearray(struct.pack("=QQHHIqQQiI", offset, count, 1, 0, 0, target, offset, 0, 0, 0))
+        fcntl.ioctl(source, _DEDUPE_RANGE, buf)
+        done, status = struct.unpack_from("=Qi", buf, 40)
+        if status < 0:
+            raise OSError(-status, os.strerror(-status))
+        if status or not done or not step():
+            return False
+        offset += done
+    return True
 
 
 def set_property(path, kind):

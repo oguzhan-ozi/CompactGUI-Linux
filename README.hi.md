@@ -21,6 +21,7 @@ Btrfs के पारदर्शी कंप्रेशन से गेम,
 - **Steam लाइब्रेरी** (नेटिव, Flatpak और Snap): हर गेम की संभावित बचत
 - **निगरानी वाले फ़ोल्डर:** अपडेट आपके दूर रहने पर या तय समय पर फिर कंप्रेस होते हैं
 - **स्नैपशॉट के साथ साझा फ़ाइलें** पहचानकर छोड़ी जाती हैं, क्योंकि उन्हें कंप्रेस करने से ज़्यादा जगह लगेगी
+- **एक जैसी फ़ाइलें एक ही बार रखी जाती हैं**, कर्नेल पहले हर बाइट मिलाता है
 - **9 इंटरफ़ेस भाषाएँ** और `.deb`, `.rpm`, `AppImage` पैकेज
 
 ## इंस्टॉलेशन
@@ -30,26 +31,26 @@ Btrfs के पारदर्शी कंप्रेशन से गेम,
 **Debian 13+ / Ubuntu 24.04+ / Mint 22+**
 
 ```bash
-sudo apt install ./compactgui-linux_1.0.1_all.deb
+sudo apt install ./compactgui-linux_1.1.0_all.deb
 ```
 
 **Fedora**
 
 ```bash
-sudo dnf install ./compactgui-linux-1.0.1-1.noarch.rpm
+sudo dnf install ./compactgui-linux-1.1.0-1.noarch.rpm
 ```
 
 **openSUSE**
 
 ```bash
-sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.0.1-1.noarch.rpm
+sudo zypper install --allow-unsigned-rpm ./compactgui-linux-1.1.0-1.noarch.rpm
 ```
 
 **AppImage** (x86_64)
 
 ```bash
-chmod +x CompactGUI-Linux-1.0.1-x86_64.AppImage
-./CompactGUI-Linux-1.0.1-x86_64.AppImage
+chmod +x CompactGUI-Linux-1.1.0-x86_64.AppImage
+./CompactGUI-Linux-1.1.0-x86_64.AppImage
 ```
 
 **सोर्स से चलाएँ**

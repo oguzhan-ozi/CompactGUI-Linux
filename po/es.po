@@ -588,3 +588,15 @@ msgstr[1] "quedan aproximadamente {0} horas"
 
 msgid "Choose a folder"
 msgstr "Elegir una carpeta"
+
+msgid "Store identical files once"
+msgstr "Guardar una sola vez los archivos idénticos"
+
+msgid "About {0} of copies found. Each file still changes on its own."
+msgstr "Se encontraron unos {0} de copias. Cada archivo se sigue modificando por separado."
+
+msgid "Each file still changes on its own"
+msgstr "Cada archivo se sigue modificando por separado"
+
+msgid "Looking for identical files"
+msgstr "Buscando archivos idénticos"

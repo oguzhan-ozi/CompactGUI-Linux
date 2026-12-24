@@ -15,6 +15,7 @@ DEFAULTS = {
     "skip_known": True,
     "skip_smart": True,
     "skip_shared": True,
+    "dedupe": True,
     "keep_new": True,
     "watch": False,
     "global_skip": list(engine.GLOBAL_SKIP),
@@ -32,7 +33,7 @@ DEFAULTS = {
     "file_manager": False,
     "window": [1080, 760],
 }
-FOLDER_OPTIONS = ("mode", "skip_known", "skip_smart", "skip_shared", "keep_new", "watch")
+FOLDER_OPTIONS = ("mode", "skip_known", "skip_smart", "skip_shared", "dedupe", "keep_new", "watch")
 
 
 def _write(path, data):

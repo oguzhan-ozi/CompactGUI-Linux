@@ -588,3 +588,15 @@ msgstr[1] "yaklaşık {0} saat kaldı"
 
 msgid "Choose a folder"
 msgstr "Klasör seçin"
+
+msgid "Store identical files once"
+msgstr "Aynı dosyaları bir kez sakla"
+
+msgid "About {0} of copies found. Each file still changes on its own."
+msgstr "Yaklaşık {0} kopya bulundu. Dosyalar yine birbirinden bağımsız değişir."
+
+msgid "Each file still changes on its own"
+msgstr "Dosyalar yine birbirinden bağımsız değişir"
+
+msgid "Looking for identical files"
+msgstr "Aynı dosyalar aranıyor"

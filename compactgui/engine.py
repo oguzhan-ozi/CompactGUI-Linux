@@ -1,6 +1,8 @@
 """Folder analysis, size estimation and the compress/uncompress job. No GUI code here."""
+import contextlib
 import errno
 import fnmatch
+import hashlib
 import os
 import re
 import stat
@@ -26,6 +28,7 @@ _SYSTEM = ("/bin", "/boot", "/dev", "/etc", "/lib", "/lib64", "/proc", "/run", "
 # Removable drives, and the real location of /home and /mnt on image-based distributions
 _USER_MOUNTS = ("/run/media/", "/var/home/", "/var/mnt/", "/var/media/")
 _SAMPLES = 400
+_DEDUPE_MIN = 16 << 10  # sharing smaller files saves less than it costs in metadata
 _STEP = 32 << 20  # bytes handed to the kernel at once: bounds how long pause and cancel take
 
 
@@ -66,6 +69,8 @@ class File:
     encoded: int   # how many of them are stored compressed
     shared: int    # how many are shared with snapshots or reflink copies
     fixed: bool    # too small or nodatacow: compression never applies
+    copied: int = 0        # bytes whose storage another file of this folder already accounts for
+    duplicate: bool = False  # looks identical to another file that has its own storage
 
 
 def extension(path):
@@ -121,11 +126,15 @@ class Analysis:
     total: int = 0          # size without compression
     denied: int = 0
     shared: int = 0
+    internal: int = 0       # shared bytes whose other copy is in this folder as well
     small: int = 0          # bytes of `fixed` files
     samples: list = field(default_factory=list)  # (file index, current ratio, {mode: ratio})
     caps: btrfs.Caps = None
 
-    def disk(self, mode=None, skip=None, skip_shared=False):
+    def duplicates(self):
+        return sum(f.size for f in self.files if f.duplicate)
+
+    def disk(self, mode=None, skip=None, skip_shared=False, dedupe=False):
         """Estimated bytes on disk now, or after compressing with `mode`."""
         if not self.samples:
             return self.total
@@ -133,7 +142,9 @@ class Analysis:
         for index, current, ratios in self.samples:
             f = self.files[index]
             untouched = mode is None or (skip and skip(f.path)) or (skip_shared and f.shared)
-            acc += current if untouched else ratios[mode]
+            if mode and dedupe and f.duplicate:
+                continue
+            acc += current * (1 - f.copied / f.size) if untouched else ratios[mode]
         return round(self.small + (self.total - self.small) * acc / len(self.samples))
 
     def usable_modes(self):
@@ -191,6 +202,35 @@ def _walk(root, on_denied):
             on_denied()
 
 
+def _fingerprint(path):
+    """Cheap hint that two files of one size are identical: 16 KiB from start, middle and end."""
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        length = os.fstat(fd).st_size
+        parts = b"".join(os.pread(fd, 16384, max(0, at)) for at in (0, length // 2, length - 16384))
+        return hashlib.blake2b(parts + str(length).encode(), digest_size=16).digest()
+    finally:
+        os.close(fd)
+
+
+def _alike(files, cancel):
+    """Groups of files that are probably identical."""
+    by_size = {}
+    for f in files:
+        if f.size >= _DEDUPE_MIN and not f.fixed:
+            by_size.setdefault(f.size, []).append(f)
+    for same in by_size.values():
+        groups = {}
+        for f in same if len(same) > 1 else ():
+            if cancel.is_set():
+                return
+            try:
+                groups.setdefault(_fingerprint(f.path), []).append(f)
+            except OSError:
+                pass
+        yield from (g for g in groups.values() if len(g) > 1)
+
+
 def analyse(folder, history=lambda file: None, samples=_SAMPLES, cancel=None, progress=None):
     """Scan `folder` and measure how its data compresses.
 
@@ -201,6 +241,8 @@ def analyse(folder, history=lambda file: None, samples=_SAMPLES, cancel=None, pr
     result = Analysis(folder, [], caps=btrfs.probe(folder))
     default = btrfs.mount_compression(folder) or "zstd:3"
 
+    places = {}  # shared place on disk -> how often this folder uses it
+
     def denied():
         result.denied += 1
 
@@ -208,7 +250,8 @@ def analyse(folder, history=lambda file: None, samples=_SAMPLES, cancel=None, pr
         if cancel.is_set():
             raise Cancelled
         size = st.st_blocks * 512
-        encoded = shared = 0
+        encoded = shared = copied = 0
+        shares = ()
         fixed = st.st_size <= btrfs.SECTOR or not size
         try:
             fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
@@ -218,13 +261,18 @@ def analyse(folder, history=lambda file: None, samples=_SAMPLES, cancel=None, pr
         else:
             try:
                 if not fixed:
-                    encoded, shared = btrfs.extents(fd)
+                    encoded, shared, shares = btrfs.extents(fd)
                     fixed = not encoded and btrfs.is_nocow(fd)
             except OSError:
                 fixed = True
             finally:
                 os.close(fd)
-        result.files.append(File(path, size, st.st_ctime, min(encoded, size), min(shared, size), fixed))
+        for place in shares:
+            uses = places[place] = places.get(place, 0) + 1
+            if uses > 1:
+                copied += place[1]
+                result.internal += place[1] * (2 if uses == 2 else 1)
+        result.files.append(File(path, size, st.st_ctime, min(encoded, size), min(shared, size), fixed, min(copied, size)))
         result.total += size
         result.shared += min(shared, size)
         if fixed:
@@ -233,6 +281,13 @@ def analyse(folder, history=lambda file: None, samples=_SAMPLES, cancel=None, pr
             progress(len(result.files))
     if not result.files:
         raise FolderError("empty")
+
+    rotational = btrfs.is_rotational(folder)
+    if not rotational:  # on a hard disk this hint would cost too many seeks
+        for group in _alike(result.files, cancel):
+            own = [f for f in group if not f.copied]
+            for f in own[1:]:
+                f.duplicate = True
 
     # Systematic sampling over the bytes, so big files weigh as much as they should.
     offsets, indices, pos = [], [], 0
@@ -275,7 +330,7 @@ def analyse(folder, history=lambda file: None, samples=_SAMPLES, cancel=None, pr
             current = 1 - (1 - packed) * min(1, encoded / raw)
         return index, current, ratios
 
-    workers = 1 if btrfs.is_rotational(folder) else min(8, os.cpu_count() or 1)
+    workers = 1 if rotational else min(8, os.cpu_count() or 1)
     with ThreadPoolExecutor(workers) as pool:
         result.samples = [s for s in pool.map(measure, picks) if s]
     return result
@@ -290,13 +345,39 @@ class Report:
     no_space: bool = False
 
 
+@contextlib.contextmanager
+def _writable(path):
+    """Btrfs only rewrites files we may write to; games and Wine often keep our own ones read-only."""
+    def allow(on):
+        # Not kept open in between: the rewriting fallback needs the file to itself.
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        try:
+            now = os.fstat(fd)
+            if now.st_ino == st.st_ino:
+                os.fchmod(fd, stat.S_IMODE(now.st_mode) & ~stat.S_IWUSR | (stat.S_IWUSR if on else 0))
+        finally:
+            os.close(fd)
+
+    st = os.lstat(path)
+    locked = stat.S_ISREG(st.st_mode) and st.st_uid == os.geteuid() and not st.st_mode & stat.S_IWUSR
+    if locked:
+        allow(True)
+    try:
+        yield
+    finally:
+        if locked:
+            allow(False)
+
+
 class Job:
     """Compress (`mode` set) or uncompress (`mode` None) the files of an analysis."""
 
     def __init__(self, analysis, mode, skip=None, skip_shared=True, history=lambda file: None,
-                 threads=0, keep_new=None):
+                 threads=0, keep_new=None, dedupe=False):
         self.a, self.mode = analysis, mode
         self.keep_new = keep_new  # whether btrfs compresses files added later; None leaves that as it is
+        self.dedupe = dedupe
+        self.sharing = False  # True during the second phase, which looks for identical files
         self.report = Report()
         rotational = btrfs.is_rotational(analysis.folder)
         self.threads = threads or (1 if rotational else min(4, os.cpu_count() or 1))
@@ -357,7 +438,7 @@ class Job:
         largest = max((f.size for f in self.files), default=0)
         extra = sum(f.shared for f in self.files)
         if self.mode is None:
-            extra += self.a.total - self.a.disk()
+            extra += self.a.total - self.a.disk() - sum(f.copied for f in self.files)
         return min(largest, _STEP * self.threads * 4) * 2 + extra + (256 << 20)
 
     def has_space(self):
@@ -377,10 +458,11 @@ class Job:
         self.current = f.path
         before = self.done
         try:
-            if self.mode is None and not self.a.caps.nocompress:
-                btrfs.rewrite_uncompressed(f.path, self._advance)
-            else:
-                self._defrag(f)
+            with _writable(f.path):
+                if self.mode is None and not self.a.caps.nocompress:
+                    btrfs.rewrite_uncompressed(f.path, self._advance)
+                else:
+                    self._defrag(f)
             with self._lock:
                 self.report.processed += 1
         except OSError as e:
@@ -411,6 +493,46 @@ class Job:
         finally:
             os.close(fd)
 
+    def _share(self):
+        """Store identical files only once."""
+        fresh = {id(f) for f in self.files}
+        groups = [sorted(g, key=lambda f: id(f) not in fresh)  # a compressed file makes the best original
+                  for g in _alike(self.a.files, self._cancel)]
+        with self._lock:
+            self.sharing, self.done, self.total = True, 0, sum(f.size for g in groups for f in g)
+            self._active, self._since = 0.0, time.monotonic()
+        for group in groups:
+            originals = []
+            for f in group:
+                if not self._advance(0):
+                    return
+                self.current = f.path
+                try:
+                    # shortcut: compares with 8 originals per group, raise it if folders with many lookalikes turn up
+                    if not any(self._same(o, f) for o in originals[:8]):
+                        originals.append(f)
+                except OSError:
+                    pass  # not our file or in use: it simply keeps its own storage
+                self._advance(f.size)
+
+    def _same(self, original, f):
+        flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC
+        a = os.open(original.path, flags)
+        try:
+            b = os.open(f.path, flags)
+            try:
+                length = os.fstat(a).st_size
+                if length != os.fstat(b).st_size:
+                    return False
+                places = btrfs.extents(a)[2]
+                if places and places == btrfs.extents(b)[2]:
+                    return True  # shared already
+                return btrfs.dedupe(a, b, length, lambda: self._advance(0))
+            finally:
+                os.close(b)
+        finally:
+            os.close(a)
+
     def run(self):
         self._since = time.monotonic()
         # The property goes first so files created while we work are covered as well.
@@ -424,6 +546,8 @@ class Job:
                 dirs[:] = [d for d in dirs if not os.path.ismount(os.path.join(root, d))]
         with ThreadPoolExecutor(self.threads) as pool:
             list(pool.map(self._process, self.files))
+        if self.dedupe and self.mode and not self._cancel.is_set():
+            self._share()
         try:
             btrfs.sync(self.a.folder)
         except OSError as e:

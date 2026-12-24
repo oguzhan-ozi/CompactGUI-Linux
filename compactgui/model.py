@@ -53,7 +53,7 @@ class Folder(GObject.Object):
         return SkipMatcher(self.path, self.skip_patterns())
 
     def estimate(self, mode):
-        return self.analysis.disk(mode, self.skip(), self.options["skip_shared"])
+        return self.analysis.disk(mode, self.skip(), self.options["skip_shared"], self.options["dedupe"])
 
     def remember(self):
         """Persist options once the folder has a record (that is, after its first job)."""
@@ -176,7 +176,8 @@ class Controller(GObject.Object):
         # Everything that reads shared state happens here, on the main thread.
         folder.job = engine.Job(
             folder.analysis, folder.target, folder.skip(), folder.options["skip_shared"],
-            self.store.history(folder.path), 1 if folder.quiet else self.store["threads"], folder.options["keep_new"])
+            self.store.history(folder.path), 1 if folder.quiet else self.store["threads"], folder.options["keep_new"],
+            folder.options["dedupe"])
         record = {"name": folder.name, "appid": folder.appid, "options": dict(folder.options),
                   "extra": folder.extra, "keep": folder.keep, "mode": folder.target,
                   "skip": folder.skip_patterns(), "skip_shared": folder.options["skip_shared"]}

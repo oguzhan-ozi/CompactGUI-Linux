@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 18:33+0300\n"
+"POT-Creation-Date: 2026-12-24 19:12+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -86,6 +86,9 @@ msgid "Skip files that do not shrink"
 msgstr ""
 
 msgid "Skip files shared with snapshots or copies"
+msgstr ""
+
+msgid "Store identical files once"
 msgstr ""
 
 msgid "Compress new files automatically"
@@ -356,6 +359,13 @@ msgstr ""
 msgid "Skipped files"
 msgstr ""
 
+#, python-brace-format
+msgid "About {0} of copies found. Each file still changes on its own."
+msgstr ""
+
+msgid "Each file still changes on its own"
+msgstr ""
+
 msgid "Btrfs compresses files added later as they are written"
 msgstr ""
 
@@ -433,6 +443,9 @@ msgid "Pause"
 msgstr ""
 
 msgid "Estimating time…"
+msgstr ""
+
+msgid "Looking for identical files"
 msgstr ""
 
 msgid "Own patterns"

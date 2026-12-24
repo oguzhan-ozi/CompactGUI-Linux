@@ -116,6 +116,7 @@ class Preferences(Adw.PreferencesDialog):
         self._switch(group, "skip_known", _("Skip compressed file types"))
         self._switch(group, "skip_smart", _("Skip files that do not shrink"))
         self._switch(group, "skip_shared", _("Skip files shared with snapshots or copies"))
+        self._switch(group, "dedupe", _("Store identical files once"))
         self._switch(group, "keep_new", _("Compress new files automatically"))
         self._switch(group, "watch", _("Watch this folder"))
         group = self._group(compression, _("Performance and safety"))

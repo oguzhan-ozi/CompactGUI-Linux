@@ -154,6 +154,17 @@ class OnDisk(unittest.TestCase):
         self.assertEqual(sum(f.encoded for f in self.analyse().files if not f.fixed), 0)
         self.assertEqual(self.digest(), before)
 
+    def test_read_only_files_are_compressed_and_stay_read_only(self):
+        p = self.put("locked.dll", text(2 << 20))
+        os.chmod(p, 0o555)
+        before = self.digest()
+        _, _, after = self.run_job("zstd:3")
+        self.assertGreater(after.files[0].encoded, 0)
+        after.caps = btrfs.Caps(levels=False, nocompress=False)  # the rewriting fallback as well
+        self.assertEqual(engine.Job(after, None).run().failures, [])
+        self.assertEqual(self.analyse().files[0].encoded, 0)
+        self.assertEqual(self.digest(), before)
+
     def test_fallback_leaves_open_files_alone(self):
         p = self.put("busy.pak", text(1 << 20))
         self.run_job("zstd:3")
@@ -171,6 +182,36 @@ class OnDisk(unittest.TestCase):
         both = engine.Job(a, "zstd:3", skip_shared=False)
         self.assertEqual(len(both.files), 2)
         self.assertGreaterEqual(both.space_needed(), a.total)
+
+    def test_identical_files_are_stored_once(self):
+        data = text(6 << 20)
+        for name in ("a.pak", "sub/b.pak", "sub/c.pak"):
+            self.put(name, data)
+        self.put("near.pak", data[:1 << 20] + b"X" + data[(1 << 20) + 1:])  # differs where the hint does not look
+        self.put("movie.mp4", os.urandom(4 << 20))
+        with open(self.dir + "/movie.mp4", "rb") as f:
+            self.put("sub/movie.mp4", f.read())
+        self.run_job(None)
+        before = self.digest()
+        a = self.analyse()
+        self.assertEqual(a.internal, 0)
+        self.assertGreaterEqual(a.duplicates(), 16 << 20)
+        skip = engine.SkipMatcher(self.dir, [".mp4"])
+        _, _, after = self.run_job("zstd:3", skip=skip, dedupe=True)
+        self.assertEqual(self.digest(), before)
+        copied = {os.path.relpath(f.path, self.dir): f.copied for f in after.files}
+        self.assertEqual(sum(c >= 4 << 20 for c in copied.values()), 3, copied)
+        self.assertEqual(copied["near.pak"], 0)
+        self.assertEqual(after.duplicates(), 6 << 20)  # near.pak: the hint is wrong, the kernel was not
+        self.assertEqual(engine.Job(after, "zstd:9").files[1:], [])  # only near.pak has storage of its own, if any
+        self.assertLess(after.disk(), 0.5 * after.total)
+        # Changing one copy must not touch the others, and uncompressing separates them again.
+        self.put("sub/b.pak", b"changed")
+        with open(self.dir + "/a.pak", "rb") as f:
+            self.assertEqual(f.read(), data)
+        self.run_job(None)
+        with open(self.dir + "/sub/c.pak", "rb") as f:
+            self.assertEqual(f.read(), data)
 
     def test_cancel_and_pause(self):
         self.put("big.pak", text(8 << 20) * 40)
